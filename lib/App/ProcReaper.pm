@@ -1,5 +1,9 @@
 package App::ProcReaper;
 
+use MooseX::Types::DateTimeX qw(Duration);
+use MooseX::Getopt::OptionTypeMap;
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
+
 use Moose;
 with 'MooseX::Getopt::Dashes';
 
@@ -20,6 +24,51 @@ our $VERSION = '0.01';
 =head1 SYNOPSIS
 
 Have a look to bin/procreaper for a full-blown real life usage example.
+
+	use App::ProcReaper;
+	my $app = App::ProcReaper->new_with_options(age => '3600');
+	$app->reap();
+
+=cut
+
+=head1 ATTRIBUTES
+
+=head2 verbose
+
+=cut
+has 'verbose' => (
+   documentation => 'Set verbosity level to N (0-6)',
+   traits => [ 'Getopt' ],
+   is => 'rw',
+   isa => 'Int',
+   required => 1,
+   default => 0,
+);
+
+=head2 age
+
+=cut
+has 'age' => (
+    documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
+    traits => [ 'Getopt' ],
+    isa => Duration,
+    is => 'rw',
+    coerce => 1,
+    required => 1,
+);
+
+=head1 METHODS
+
+=head2 reap
+
+Do the real work.
+
+=cut
+sub reap {
+    my $self = shift;
+
+    warn "Not implemented yet";
+}
 
 =head1 AUTHOR
 
