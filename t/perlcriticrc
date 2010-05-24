@@ -1,2 +1,3 @@
-# We really have to eval the string passed as --kill-filter by the user
+# We really have to eval the strings passed as --include or --exclude by the user
 [-BuiltinFunctions::ProhibitStringyEval]
+[-TestingAndDebugging::RequireUseStrict]

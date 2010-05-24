@@ -1,13 +1,5 @@
 package App::ProcReaper;
 
-use MooseX::Types::DateTimeX qw(Duration);
-use MooseX::Getopt::OptionTypeMap;
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
-
-use Moose;
-with 'MooseX::Getopt::Dashes';
-
-
 =head1 NAME
 
 App::ProcReaper - kills processes based on their age and other criteria
@@ -31,23 +23,42 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 
 =cut
 
-=head1 ATTRIBUTES
+use MooseX::Types::DateTimeX qw(Duration);
+use MooseX::Getopt::OptionTypeMap;
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( CodeRef, '=s' );
 
-=head2 verbose
+use Moose;
+with 'MooseX::Getopt::Dashes';
+
+use Moose::Util::TypeConstraints;
+use feature qw/say/;
+use DateTime;
+use DateTime::Duration;
+use Proc::ProcessTable;
+
+
+=head1 TYPE CONSTRAINTS
 
 =cut
+coerce 'CodeRef'
+    => from 'Str'
+        => via { eval $_ };
+
+
+=head1 ATTRIBUTES
+
+=cut
+
 has 'verbose' => (
-   documentation => 'Set verbosity level to N (0-6)',
+   documentation => 'Set verbosity level to N (0-3)',
    traits => [ 'Getopt' ],
    is => 'rw',
    isa => 'Int',
    required => 1,
-   default => 0,
+   default => 2,
 );
 
-=head2 age
-
-=cut
 has 'age' => (
     documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
     traits => [ 'Getopt' ],
@@ -55,6 +66,35 @@ has 'age' => (
     is => 'rw',
     coerce => 1,
     required => 1,
+);
+
+has 'dry_run' => (
+    documentation => 'Display what would be done, but do not act',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'Bool',
+    default => 1,
+    required => 1,
+);
+
+has 'include' => (
+    documentation => 'Do not kill a process unless it satisfies this predicate',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'CodeRef',
+    coerce => 1,
+    required => 1,
+    default => sub { sub { 1 } },
+);
+
+has 'exclude' => (
+    documentation => 'Do not kill a process if it satisfies this predicate',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'CodeRef',
+    coerce => 1,
+    required => 1,
+    default => sub { sub { 0 } },
 );
 
 =head1 METHODS
@@ -67,7 +107,102 @@ Do the real work.
 sub reap {
     my $self = shift;
 
-    warn "Not implemented yet";
+    $self->killProcesses();
+}
+
+=head2 displayMessage
+
+=cut
+sub displayMessage {
+    my $self = shift;
+    my $level = shift;
+    my ($msg) = @_;
+    if ($self->verbose >= $level) {
+        say($msg);
+    }
+}
+
+=head2 error
+
+Display message if verbose >= 1.
+
+=cut
+sub error   { my $self = shift; $self->displayMessage(1, @_); }
+
+=head2 warning
+
+Display message if verbose >= 2.
+
+=cut
+sub warning { my $self = shift; $self->displayMessage(2, @_); }
+
+=head2 debug
+
+Display message if verbose >= 3.
+
+=cut
+sub debug   { my $self = shift; $self->displayMessage(3, @_); }
+
+=head2 isOldEnough
+
+=cut
+sub isOldEnough {
+    my $self = shift;
+    my $proc = shift;
+
+    my $proc_start = DateTime->from_epoch(
+        epoch => $proc->start,
+        time_zone => 'floating'
+    );
+    my $proc_age   = DateTime->now( time_zone => 'floating' ) - $proc_start;
+
+    if (0 > DateTime::Duration->compare($self->age, $proc_age, $proc_start)) {
+        return 1;
+    }
+    return 0;
+}
+
+=head2 isIncluded
+
+Predicate: shall the passed process be included?
+
+=cut
+sub isIncluded {
+    my $self = shift;
+    my $proc = shift;
+
+    $self->include->($proc);
+}
+
+=head2 isExcluded
+
+Predicate: shall the passed process be excluded?
+
+=cut
+sub isExcluded {
+    my $self = shift;
+    my $proc = shift;
+
+    $self->exclude->($proc);
+}
+
+=head2 killProcesses
+
+Kill all running process for which the filter function returns
+a true value.
+
+=cut
+sub killProcesses {
+    my $self   = shift;
+    my $t      = new Proc::ProcessTable;
+    map {
+        my $pid = $_->pid;
+        $self->debug("Killing " . $pid);
+        unless ($self->dry_run) {
+            $_->kill(15)
+                or $self->warning("Could not send signal 15 to process $pid");
+        }
+    } grep { $self->isOldEnough($_) && $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
 }
 
 =head1 AUTHOR
