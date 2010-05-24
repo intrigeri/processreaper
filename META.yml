@@ -1,0 +1,33 @@
+---
+abstract: 'kills processes based on their age and other criteria'
+author:
+  - 'intrigeri <intrigeri@boum.org>'
+build_requires:
+  ExtUtils::MakeMaker: 6.42
+  Module::Pluggable::Object: 0
+  Test::More: 0
+  Test::Perl::Critic: 1.01
+configure_requires:
+  ExtUtils::MakeMaker: 6.42
+distribution_type: module
+generated_by: 'Module::Install version 0.94'
+license: 'GPL v3 or higher'
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: 1.4
+name: App-ProcReaper
+no_index:
+  directory:
+    - inc
+    - t
+requires:
+  File::Basename: 0
+  Getopt::Long: 0
+  Moose: 0.54
+  MooseX::Getopt: 0.18
+  Pod::Usage: 0
+  Proc::ProcessTable: 0.44
+resources:
+  license: http://www.gnu.org/licenses/gpl.html
+  repository: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
+version: 0.01

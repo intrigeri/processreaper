@@ -1,0 +1,2 @@
+# We really have to eval the string passed as --kill-filter by the user
+[-BuiltinFunctions::ProhibitStringyEval]
