@@ -27,6 +27,7 @@ use MooseX::Types::DateTimeX qw(Duration);
 use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( CodeRef, '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
 use Moose;
 with 'MooseX::Getopt::Dashes';
@@ -44,6 +45,10 @@ use Proc::ProcessTable;
 coerce 'CodeRef'
     => from 'Str'
         => via { eval $_ };
+
+coerce 'RegexpRef'
+    => from 'Str'
+        => via { qr/$_/ };
 
 
 =head1 ATTRIBUTES
@@ -75,6 +80,16 @@ has 'dry_run' => (
     isa => 'Bool',
     default => 1,
     required => 1,
+);
+
+has 'include_cmd' => (
+    documentation => 'Do not kill a process unless its cmdline matches this regexp',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'RegexpRef',
+    coerce => 1,
+    required => 1,
+    default => sub { qr/.*/ },
 );
 
 has 'include_predicate' => (
@@ -171,7 +186,9 @@ sub isIncluded {
     my $self = shift;
     my $proc = shift;
 
-    $self->include_predicate->($proc);
+    my $re = $self->include_cmd;
+
+    $self->include_predicate->($proc) && $proc->cmndline =~ m/$re/;
 }
 
 =head2 isExcluded
