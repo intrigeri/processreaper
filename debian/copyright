@@ -1,0 +1,21 @@
+Format-Specification: http://svn.debian.org/wsvn/dep/web/deps/dep5.mdwn?op=file&rev=135
+Maintainer: intrigeri <intrigeri@boum.org>
+Source: http://search.cpan.org/dist/App-ProcReaper/
+Name: App-ProcReaper
+
+Files: *
+Copyright: intrigeri <intrigeri@boum.org>
+License: GPL-3+
+
+Files: debian/*
+Copyright: 2010, intrigeri <intrigeri@boum.org>
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; version 3 dated June, 2007, or (at your
+ option) any later version
+ .
+ On Debian GNU/Linux systems, the complete text of version 3 of the GNU
+ General Public License can be found in `/usr/share/common-licenses/GPL-3'
