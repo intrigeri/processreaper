@@ -7,8 +7,6 @@ license  'GPL v3 or higher';
 
 requires (
     'DateTime' => '0',
-    'File::Basename' => '0',
-    'Getopt::Long' => '0',
     'Moose' => '0.54',
     'MooseX::Getopt' => '0.18',
     'MooseX::Types::DateTime' => '0.03',
