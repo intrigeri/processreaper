@@ -2,7 +2,7 @@ package App::ProcReaper;
 
 =head1 NAME
 
-App::ProcReaper - kills processes based on their age and other criteria
+App::ProcReaper - kill processes based on their age and other criteria
 
 =head1 VERSION
 
