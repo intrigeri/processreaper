@@ -92,6 +92,16 @@ has 'include_cmd' => (
     default => sub { qr/.*/ },
 );
 
+has 'exclude_cmd' => (
+    documentation => 'Do not kill a process if its cmdline matches this regexp',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'RegexpRef',
+    coerce => 1,
+    required => 1,
+    default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
+);
+
 has 'include_predicate' => (
     documentation => 'Do not kill a process unless it satisfies this predicate',
     traits => [ 'Getopt' ],
@@ -200,7 +210,9 @@ sub isExcluded {
     my $self = shift;
     my $proc = shift;
 
-    $self->exclude_predicate->($proc);
+    my $re = $self->exclude_cmd;
+
+    $self->exclude_predicate->($proc) || $proc->cmndline =~ m/$re/;
 }
 
 =head2 killProcesses
