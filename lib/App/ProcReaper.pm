@@ -77,7 +77,7 @@ has 'dry_run' => (
     required => 1,
 );
 
-has 'include' => (
+has 'include_predicate' => (
     documentation => 'Do not kill a process unless it satisfies this predicate',
     traits => [ 'Getopt' ],
     is => 'rw',
@@ -87,7 +87,7 @@ has 'include' => (
     default => sub { sub { 1 } },
 );
 
-has 'exclude' => (
+has 'exclude_predicate' => (
     documentation => 'Do not kill a process if it satisfies this predicate',
     traits => [ 'Getopt' ],
     is => 'rw',
@@ -171,7 +171,7 @@ sub isIncluded {
     my $self = shift;
     my $proc = shift;
 
-    $self->include->($proc);
+    $self->include_predicate->($proc);
 }
 
 =head2 isExcluded
@@ -183,7 +183,7 @@ sub isExcluded {
     my $self = shift;
     my $proc = shift;
 
-    $self->exclude->($proc);
+    $self->exclude_predicate->($proc);
 }
 
 =head2 killProcesses
