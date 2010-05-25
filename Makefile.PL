@@ -3,7 +3,7 @@ use inc::Module::Install;
 name     'App-ProcReaper';
 all_from 'lib/App/ProcReaper.pm';
 author   q{intrigeri <intrigeri@boum.org>};
-license  'GPL v3 or higher';
+license  'GPL-3+';
 
 requires (
     'DateTime' => '0',

@@ -287,11 +287,11 @@ You can find documentation for this module with the perldoc command.
 
 The psmon package on CPAN.
 
-=head1 LICENSE AND COPYRIGHT
+=head1 COPYRIGHT
 
 Copyright 2010 intrigeri <intrigeri@boum.org>
 
-Licensed under the GNU GPL version 3 or higher.
+Licensed under the GNU GPL version 3 or any later version.
 
 
 =cut
