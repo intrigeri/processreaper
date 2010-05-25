@@ -308,6 +308,9 @@ L<http://search.cpan.org/dist/App-ProcReaper/>
 
 =back
 
+=head1 SEE ALSO
+
+The psmon package on CPAN.
 
 =head1 LICENSE AND COPYRIGHT
 
