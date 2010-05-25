@@ -28,20 +28,6 @@ perldoc command.
 
     perldoc App::ProcReaper
 
-You can also look for information at:
-
-    RT, CPAN's request tracker
-        http://rt.cpan.org/NoAuth/Bugs.html?Dist=App-ProcReaper
-
-    AnnoCPAN, Annotated CPAN documentation
-        http://annocpan.org/dist/App-ProcReaper
-
-    CPAN Ratings
-        http://cpanratings.perl.org/d/App-ProcReaper
-
-    Search CPAN
-        http://search.cpan.org/dist/App-ProcReaper/
-
 
 LICENSE AND COPYRIGHT
 
