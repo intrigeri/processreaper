@@ -107,6 +107,28 @@ has 'exclude_cmd' => (
     default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
 );
 
+has 'include_uid' => (
+    documentation => 'Do not kill a process unless its UID matches this regexp',
+    traits => [ 'Getopt' ],
+    cmd_flag => 'uid',
+    cmd_aliases => [qw/ u /],
+    is => 'rw',
+    isa => 'RegexpRef',
+    coerce => 1,
+    required => 1,
+    default => sub { qr/.*/ },
+);
+
+has 'exclude_uid' => (
+    documentation => 'Do not kill a process if its UID matches this regexp',
+    traits => [ 'Getopt' ],
+    is => 'rw',
+    isa => 'RegexpRef',
+    coerce => 1,
+    required => 1,
+    default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
+);
+
 has 'include_predicate' => (
     documentation => 'Do not kill a process unless it satisfies this predicate',
     traits => [ 'Getopt' ],
@@ -203,9 +225,12 @@ sub isIncluded {
     my $self = shift;
     my $proc = shift;
 
-    my $re = $self->include_cmd;
+    my $cmd_re = $self->include_cmd;
+    my $uid_re = $self->include_uid;
 
-    $self->include_predicate->($proc) && $proc->cmndline =~ m/$re/;
+    $self->include_predicate->($proc)
+        && $proc->cmndline =~ m/$cmd_re/
+        && $proc->uid =~ m/$uid_re/;
 }
 
 =head2 isExcluded
@@ -217,9 +242,12 @@ sub isExcluded {
     my $self = shift;
     my $proc = shift;
 
-    my $re = $self->exclude_cmd;
+    my $cmd_re = $self->exclude_cmd;
+    my $uid_re = $self->exclude_uid;
 
-    $self->exclude_predicate->($proc) || $proc->cmndline =~ m/$re/;
+    $self->exclude_predicate->($proc)
+        || $proc->cmndline =~ m/$cmd_re/
+        || $proc->uid =~ m/$uid_re/;
 }
 
 =head2 killProcesses
