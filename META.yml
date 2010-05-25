@@ -27,7 +27,6 @@ requires:
   Moose: 0.54
   MooseX::Getopt: 0.18
   MooseX::Types::DateTime: 0.03
-  Pod::Usage: 0
   Proc::ProcessTable: 0.44
 resources:
   license: http://www.gnu.org/licenses/gpl.html
