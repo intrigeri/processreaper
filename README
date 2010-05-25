@@ -4,7 +4,9 @@ INSTALLATION
 
 To install the dependencies on a Debian system, run the following command:
 
-	apt-get install perl-modules libproc-processtable-perl
+	apt-get install \
+		perl-modules libproc-processtable-perl libmoose-perl \
+		libmoosex-getopt-perl libmoosex-types-datetime-perl
 
 To install this program, run the following commands:
 
@@ -16,10 +18,10 @@ To install this program, run the following commands:
 
 SUPPORT AND DOCUMENTATION
 
-After installing, you can find documentation for this program in
-procreaper(1).
+After installing, you can find documentation for the procreaper program by
+running it with no arguments.
 
-    man procreaper
+    procreaper
 
 Documentation for the underlying code can be found with the
 perldoc command.
