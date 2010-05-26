@@ -58,7 +58,7 @@ coerce 'RegexpRef'
 has 'verbose' => (
    documentation => 'Set verbosity level to N (0-4)',
    traits => [ 'Getopt' ],
-    cmd_aliases => [qw/ v /],
+   cmd_aliases => [qw/ v /],
    is => 'rw',
    isa => 'Int',
    required => 1,
