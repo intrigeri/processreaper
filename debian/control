@@ -5,9 +5,8 @@ Build-Depends: debhelper (>= 7.2.13)
 Build-Depends-Indep: libdatetime-perl,
  libgetopt-long-descriptive-perl (>= 0.081), libmoose-perl (>= 0.54),
  libmoosex-daemonize-perl (>= 0.10), libmoosex-getopt-perl (>= 0.18),
- libmoosex-types-datetime-perl (>= 0.03),
- libproc-processtable-perl (>= 0.44), libtest-perl-critic-perl (>= 1.01),
- perl (>= 5.10.0)
+ libmoosex-types-datetime-perl (>= 0.03), libproc-processtable-perl (>= 0.44),
+ libtest-perl-critic-perl (>= 1.01), perl (>= 5.10.0)
 Maintainer: intrigeri <intrigeri@boum.org>
 Standards-Version: 3.8.4
 Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
@@ -17,8 +16,7 @@ Architecture: all
 Depends: ${misc:Depends}, ${perl:Depends}, libdatetime-perl,
  libgetopt-long-descriptive-perl (>= 0.081), libmoose-perl (>= 0.54),
  libmoosex-daemonize-perl (>= 0.10), libmoosex-getopt-perl (>= 0.18),
- libmoosex-types-datetime-perl (>= 0.03),
- libproc-processtable-perl (>= 0.44)
+ libmoosex-types-datetime-perl (>= 0.03), libproc-processtable-perl (>= 0.44)
 Description: kill processes based on their age and other criteria
  FIXME
  .
