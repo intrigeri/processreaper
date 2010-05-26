@@ -13,6 +13,8 @@ inc/Module/Install/Scripts.pm
 inc/Module/Install/Win32.pm
 inc/Module/Install/WriteAll.pm
 lib/App/ProcReaper.pm
+lib/App/ProcReaper/Daemon.pm
+lib/MooseX/Types/LogLevel.pm
 MANIFEST
 META.yml
 README
@@ -22,3 +24,4 @@ t/02-manifest.t
 t/03-pod.t
 t/04-pod-coverage.t
 t/perlcriticrc
+TODO
