@@ -1,0 +1,14 @@
+-*- mode: markdown; -*-
+
+# Logs
+
+- Use `MooseX::Log::Log4perl` when run in daemon and non-foreground mode.
+- Use standard syslog loglevels.
+- Validate the `verbose` attribute; allow numerical and textual
+  equivalents of loglevels?
+
+# Debian package
+
+- Write long package description.
+- Refresh packaging with dh-make-perl to make sure dependencies are
+  up-to-date.

@@ -55,10 +55,6 @@ coerce 'RegexpRef'
 
 =cut
 
-# FIXME:
-# - use MooseX::Log::Log4perl when run in daemon and non-foreground mode
-# - use standard syslog loglevels
-# - validate accepted loglevels
 has 'verbose' => (
    documentation => 'Set verbosity level to N (0-4)',
    traits => [ 'Getopt' ],
