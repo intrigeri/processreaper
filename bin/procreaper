@@ -7,20 +7,47 @@ use FindBin;
 use lib "$FindBin::Bin/../lib";
 
 use App::ProcReaper;
+use App::ProcReaper::Daemon;
 
-my $app = App::ProcReaper->new_with_options();
+my $usage = "procreaper [start|status|restart|stop] OPTIONS\n"
+          . "\n"
+          . "Run procreaper with no arguments for detailed usage information.\n";
 
-my ($command) = @{$app->extra_argv};
+if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
+    # daemon mode
+    my $daemon = App::ProcReaper::Daemon->new_with_options();
 
-if (defined $command) {
-    $app->start   if $command eq 'start';
-    $app->status  if $command eq 'status';
-    $app->restart if $command eq 'restart';
-    $app->stop    if $command eq 'stop';
+    my @commands = @{$daemon->extra_argv};
+    if ( @commands == 1 ) {
+        # we already checked it was a valid command
+        my $command = $commands[0];
 
-    $app->warning($app->status_message);
-    exit($app->exit_code);
+        $daemon->start   if $command eq 'start';
+        $daemon->status  if $command eq 'status';
+        $daemon->restart if $command eq 'restart';
+        $daemon->stop    if $command eq 'stop';
+
+        $daemon->warning($daemon->status_message);
+        exit($daemon->exit_code);
+    }
+    else {
+        $daemon->error( 2, "Too many, or unknown commands were provided: "
+                           . join(', ', @commands)
+                           . '.'
+                           . "\n\n"
+                           . "$usage"
+        );
+    }
 }
 else {
+    # standalone mode
+    my $app = App::ProcReaper->new_with_options();
+
+    my @commands = @{$app->extra_argv};
+    if (@commands > 0) {
+        $app->error( 2, "Unknown options: " . join(', ', @commands) . '.'
+                      . "\n\n" . "$usage" );
+    }
+
     $app->reap();
 }
