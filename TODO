@@ -5,3 +5,4 @@
 - Write long package description.
 - Refresh packaging with dh-make-perl to make sure dependencies are
   up-to-date.
+- Add an init script.
