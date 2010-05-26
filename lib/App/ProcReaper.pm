@@ -69,21 +69,6 @@ has 'verbose' => (
    default => 3,
 );
 
-# FIXME:
-# - require at least one of the include_* selectors instead of age
-# - when one of the status, stop and restart commands is called, no such selector
-#   should be required
-# - the package description will then need to be updated accordingly.
-has 'age' => (
-    documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
-    traits => [ 'Getopt' ],
-    cmd_aliases => [qw/ a /],
-    isa => Duration,
-    is => 'rw',
-    coerce => 1,
-    required => 1,
-);
-
 has 'dry_run' => (
     documentation => 'Display what would be done, but do not act',
     traits => [ 'Getopt' ],
@@ -94,6 +79,16 @@ has 'dry_run' => (
     required => 1,
 );
 
+has 'age' => (
+    documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
+    traits => [ 'Getopt' ],
+    cmd_aliases => [qw/ a /],
+    isa => Duration,
+    is => 'rw',
+    coerce => 1,
+    default => undef,
+);
+
 has 'include_cmd' => (
     documentation => 'Do not kill a process unless its cmdline matches this regexp',
     traits => [ 'Getopt' ],
@@ -102,8 +97,7 @@ has 'include_cmd' => (
     is => 'rw',
     isa => 'RegexpRef',
     coerce => 1,
-    required => 1,
-    default => sub { qr/.*/ },
+    default => undef,
 );
 
 has 'exclude_cmd' => (
@@ -124,8 +118,7 @@ has 'include_uid' => (
     is => 'rw',
     isa => 'RegexpRef',
     coerce => 1,
-    required => 1,
-    default => sub { qr/.*/ },
+    default => undef,
 );
 
 has 'exclude_uid' => (
@@ -146,8 +139,7 @@ has 'include_predicate' => (
     is => 'rw',
     isa => 'CodeRef',
     coerce => 1,
-    required => 1,
-    default => sub { sub { 1 } },
+    default => undef,
 );
 
 has 'exclude_predicate' => (
@@ -171,7 +163,46 @@ has 'usage' => (
 );
 
 
+=head1 CONSTRUCTORS
+
+=head2 BUILD
+
+Check options sanity.
+
+=cut
+sub BUILD {
+    my $self = shift;
+
+    $self->hasEnoughSelectors()
+        || $self->error(
+            2,
+            "At least one of --age, --cmd, --uid and --predicate must be provided.\n\n"
+                . $self->usage
+            );
+}
+
+=head2 hasEnoughSelectors
+
+Require at least one of the age or include_* selectors.
+
+=cut
+sub hasEnoughSelectors {
+    my $self = shift;
+
+    if (defined $self->age
+        || defined $self->include_predicate
+        || defined $self->include_uid
+        || defined $self->include_cmd
+    ) {
+        return 1;
+    }
+
+    return 0;
+}
+
 =head1 METHODS
+
+=cut
 
 =head2 reap
 
@@ -259,12 +290,23 @@ sub isIncluded {
     my $self = shift;
     my $proc = shift;
 
-    my $cmd_re = $self->include_cmd;
-    my $uid_re = $self->include_uid;
+    if (defined $self->age) {
+        $self->isOldEnough($proc) || return 0;
+    }
+    if (defined $self->include_predicate) {
+        $self->include_predicate->($proc) || return 0;
+    }
+    if (defined $self->include_cmd) {
+        my $cmd_re = $self->include_cmd;
+        $proc->cmndline =~ m/$cmd_re/ || return 0;
+    }
+    if (defined $self->include_uid) {
+        my $uid_re = $self->include_uid;
+        $proc->cmndline =~ m/$uid_re/ || return 0;
+    }
 
-    $self->include_predicate->($proc)
-        && $proc->cmndline =~ m/$cmd_re/
-        && $proc->uid =~ m/$uid_re/;
+    # NB: BUILD checked that at least of on theses selectors was defined
+    return 1;
 }
 
 =head2 isExcluded
@@ -300,7 +342,7 @@ sub killProcesses {
             $_->kill(15)
                 or $self->warning("Could not send signal 15 to process $pid");
         }
-    } grep { $self->isOldEnough($_) && $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
+    } grep { $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
 }
 
 =head2 _usage_format

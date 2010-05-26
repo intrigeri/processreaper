@@ -36,6 +36,14 @@ has 'delay' => (
     default => '5 minutes',
 );
 
+has 'command' => (
+    documentation => 'The start/stop/status/restart passed on the command line',
+    traits => [ 'NoGetopt' ],
+    isa => 'Str',
+    is => 'rw',
+    required => 1,
+);
+
 # hide a few attributes of MooseX::Daemonize from getopt
 has progname => (
     metaclass => 'NoGetopt',
@@ -78,6 +86,22 @@ after start => sub {
     }
 };
 
+=head2 around hasEnoughSelectors
+
+There is no need for a selector option with the status/stop/restart commands.
+
+=cut
+around hasEnoughSelectors => sub {
+    my $inner = shift;
+    my $self = shift;
+
+    if ( $self->command =~ /^(status|stop|restart)$/ ) {
+        return 1;
+    }
+
+    # hasEnoughSelectors takes no argument
+    $self->$inner;
+};
 
 =head1 COPYRIGHT
 
