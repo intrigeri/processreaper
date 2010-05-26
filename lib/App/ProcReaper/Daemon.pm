@@ -37,7 +37,7 @@ has 'delay' => (
 );
 
 has 'command' => (
-    documentation => 'The start/stop/status/restart passed on the command line',
+    documentation => 'The start/stop/status passed on the command line',
     traits => [ 'NoGetopt' ],
     isa => 'Str',
     is => 'rw',
@@ -90,14 +90,14 @@ after start => sub {
 
 =head2 around hasEnoughSelectors
 
-There is no need for a selector option with the status/stop/restart commands.
+There is no need for a selector option with the status/stop commands.
 
 =cut
 around hasEnoughSelectors => sub {
     my $inner = shift;
     my $self = shift;
 
-    if ( $self->command =~ /^(status|stop|restart)$/ ) {
+    if ( $self->command =~ /^(status|stop)$/ ) {
         return 1;
     }
 
