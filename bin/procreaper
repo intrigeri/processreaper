@@ -8,7 +8,7 @@ use lib "$FindBin::Bin/../lib";
 
 use App::ProcReaper;
 
-my $app = App::ProcReaper->new_with_options( progname => 'procreaper' );
+my $app = App::ProcReaper->new_with_options();
 
 my ($command) = @{$app->extra_argv};
 

@@ -171,6 +171,31 @@ has 'delay' => (
     default => '5 minutes',
 );
 
+# hide a few attributes of MooseX::Daemonize from getopt
+has progname => (
+    metaclass => 'NoGetopt',
+    default => 'procreaper',
+    is => 'ro',
+);
+
+has pidbase => (
+    metaclass => 'NoGetopt',
+    default => '/var/run',
+    is => 'ro',
+);
+
+has stop_timeout => (
+    metaclass => 'NoGetopt',
+    default => 2,
+    is => 'ro',
+);
+
+has basedir => (
+    metaclass => 'NoGetopt',
+    default   => '/',
+    is        => 'ro',
+);
+
 =head1 METHOD MODIFIERS
 
 =head2 after start
