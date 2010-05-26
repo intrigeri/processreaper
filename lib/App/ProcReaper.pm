@@ -160,6 +160,8 @@ has 'exclude_predicate' => (
     default => sub { sub { 0 } },
 );
 
+# FIXME: prevent this attribute from being set on the command line,
+# unless run in daemon mode.
 has 'delay' => (
     documentation => 'When run in daemon mode, wait as much time between each pass (must be understandable by Time::Duration::Parse)',
     traits => [ 'Getopt' ],
