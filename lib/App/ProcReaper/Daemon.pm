@@ -84,7 +84,7 @@ after start => sub {
 
     while (1) {
         $self->reap();
-        sleep $self->delay;
+        sleep $self->delay->in_units('seconds');
     }
 };
 
