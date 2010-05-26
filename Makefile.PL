@@ -7,6 +7,7 @@ license  'GPL-3+';
 
 requires (
     'DateTime' => '0',
+    'Getopt::Long::Descriptive' => '0.081',
     'Moose' => '0.54',
     'MooseX::Daemonize' => '0.10',
     'MooseX::Getopt' => '0.18',
