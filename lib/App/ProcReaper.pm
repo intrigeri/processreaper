@@ -69,6 +69,8 @@ has 'verbose' => (
    default => 3,
 );
 
+# FIXME: make age optional, but require at least one of (optional, include, uid, cmd).
+# The package description will then need to be updated accordingly.
 has 'age' => (
     documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
     traits => [ 'Getopt' ],
