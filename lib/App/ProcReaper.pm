@@ -241,10 +241,17 @@ sub displayMessage {
 
 =head2 error
 
-Display message if verbose >= 1.
+Display message if verbose >= 1, then exit.
+The first argument is the exit code.
 
 =cut
-sub error   { my $self = shift; $self->displayMessage(1, @_); }
+sub error   {
+    my $self = shift;
+    my $code = shift;
+
+    $self->displayMessage(1, @_);
+    exit($code);
+}
 
 =head2 warning
 
