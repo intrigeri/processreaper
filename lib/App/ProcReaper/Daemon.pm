@@ -105,6 +105,44 @@ around hasEnoughSelectors => sub {
     $self->$inner;
 };
 
+=head2 around displayMessage
+
+=cut
+around displayMessage => sub {
+    my $inner = shift;
+    my $self  = shift;
+    my $level = shift;
+    my ($msg) = @_;
+
+    if ( $self->foreground || ! $self->is_daemon ) {
+        return $self->$inner($level, $msg);
+    }
+    else {
+        return $self->logMessage($level, $msg);
+    }
+
+    return undef;
+};
+
+
+=head1 METHODS
+
+=cut
+
+=head2 logMessage
+
+FIXME
+
+=cut
+sub logMessage {
+    my $self  = shift;
+    my $level = shift;
+    my $msg   = shift;
+
+    # FIXME: implement me!
+    return 1;
+}
+
 =head1 COPYRIGHT
 
 Copyright 2010 intrigeri <intrigeri@boum.org>
