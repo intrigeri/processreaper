@@ -160,6 +160,16 @@ has 'exclude_predicate' => (
     default => sub { sub { 0 } },
 );
 
+has 'usage' => (
+    traits => [ 'Getopt' ],
+    is => 'ro',
+    isa => 'Str',
+    required => 1,
+    default => "procreaper ( status | restart | stop | start OPTIONS )\n"
+             . "\n"
+             . "Run procreaper with no arguments for detailed usage information.\n",
+);
+
 
 =head1 METHODS
 

@@ -9,10 +9,6 @@ use lib "$FindBin::Bin/../lib";
 use App::ProcReaper;
 use App::ProcReaper::Daemon;
 
-my $usage = "procreaper [start|status|restart|stop] OPTIONS\n"
-          . "\n"
-          . "Run procreaper with no arguments for detailed usage information.\n";
-
 if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
     # daemon mode
     my $daemon = App::ProcReaper::Daemon->new_with_options();
@@ -35,7 +31,7 @@ if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
                            . join(', ', @commands)
                            . '.'
                            . "\n\n"
-                           . "$usage"
+                           . $daemon->usage
         );
     }
 }
@@ -46,7 +42,7 @@ else {
     my @commands = @{$app->extra_argv};
     if (@commands > 0) {
         $app->error( 2, "Unknown options: " . join(', ', @commands) . '.'
-                      . "\n\n" . "$usage" );
+                      . "\n\n" . $app->usage );
     }
 
     $app->reap();
