@@ -303,6 +303,16 @@ sub killProcesses {
     } grep { $self->isOldEnough($_) && $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
 }
 
+=head2 _usage_format
+
+Override MooseX::Getopt::Basic's default format to take care
+of the daemon commands.
+
+=cut
+sub _usage_format {
+    return "usage: %c ( status | restart | stop | start %o )";
+}
+
 =head1 AUTHOR
 
 intrigeri, C<< <intrigeri at boum.org> >>
