@@ -30,6 +30,7 @@ MooseX::Getopt::OptionTypeMap->add_option_type_to_map( CodeRef, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
 use Moose;
+with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
 use Moose::Util::TypeConstraints;
@@ -69,8 +70,10 @@ has 'verbose' => (
    default => 3,
 );
 
-# FIXME: make age optional, but require at least one of (optional, include, uid, cmd).
-# The package description will then need to be updated accordingly.
+# FIXME:
+# - require at least one of the include_* selectors instead of age
+# - when the stop command is called, no such selector is needed
+# - the package description will then need to be updated accordingly.
 has 'age' => (
     documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
     traits => [ 'Getopt' ],
@@ -156,6 +159,33 @@ has 'exclude_predicate' => (
     required => 1,
     default => sub { sub { 0 } },
 );
+
+has 'delay' => (
+    documentation => 'When run in daemon mode, wait as much time between each pass (must be understandable by Time::Duration::Parse)',
+    traits => [ 'Getopt' ],
+    cmd_flag => 'every',
+    isa => Duration,
+    is => 'rw',
+    coerce => 1,
+    required => 1,
+    default => '5 minutes',
+);
+
+=head1 METHOD MODIFIERS
+
+=head2 after start
+
+=cut
+after start => sub {
+    my $self = shift;
+
+    return unless $self->is_daemon;
+
+    while (1) {
+        $self->reap();
+        sleep $self->delay;
+    }
+};
 
 =head1 METHODS
 

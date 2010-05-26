@@ -8,6 +8,7 @@ license  'GPL-3+';
 requires (
     'DateTime' => '0',
     'Moose' => '0.54',
+    'MooseX::Daemonize' => '0.10',
     'MooseX::Getopt' => '0.18',
     'MooseX::Types::DateTime' => '0.03',
     'Proc::ProcessTable' => '0.44',

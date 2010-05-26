@@ -8,6 +8,19 @@ use lib "$FindBin::Bin/../lib";
 
 use App::ProcReaper;
 
-my $app = App::ProcReaper->new_with_options();
+my $app = App::ProcReaper->new_with_options( progname => 'procreaper' );
 
-$app->reap();
+my ($command) = @{$app->extra_argv};
+
+if (defined $command) {
+    $app->start   if $command eq 'start';
+    $app->status  if $command eq 'status';
+    $app->restart if $command eq 'restart';
+    $app->stop    if $command eq 'stop';
+
+    $app->warning($app->status_message);
+    exit($app->exit_code);
+}
+else {
+    $app->reap();
+}
