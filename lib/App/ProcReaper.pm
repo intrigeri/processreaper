@@ -56,13 +56,13 @@ coerce 'RegexpRef'
 =cut
 
 has 'verbose' => (
-   documentation => 'Set verbosity level to N (0-3)',
+   documentation => 'Set verbosity level to N (0-4)',
    traits => [ 'Getopt' ],
     cmd_aliases => [qw/ v /],
    is => 'rw',
    isa => 'Int',
    required => 1,
-   default => 2,
+   default => 3,
 );
 
 has 'age' => (
@@ -190,12 +190,19 @@ Display message if verbose >= 2.
 =cut
 sub warning { my $self = shift; $self->displayMessage(2, @_); }
 
-=head2 debug
+=head2 info
 
 Display message if verbose >= 3.
 
 =cut
-sub debug   { my $self = shift; $self->displayMessage(3, @_); }
+sub info    { my $self = shift; $self->displayMessage(3, @_); }
+
+=head2 debug
+
+Display message if verbose >= 4.
+
+=cut
+sub debug   { my $self = shift; $self->displayMessage(4, @_); }
 
 =head2 isOldEnough
 
@@ -261,7 +268,7 @@ sub killProcesses {
     my $t      = new Proc::ProcessTable;
     map {
         my $pid = $_->pid;
-        $self->debug("Killing " . $pid);
+        $self->info("Killing " . $pid);
         unless ($self->dry_run) {
             $_->kill(15)
                 or $self->warning("Could not send signal 15 to process $pid");
