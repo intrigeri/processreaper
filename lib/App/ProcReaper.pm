@@ -107,9 +107,9 @@ sub intToLogLevel {
 =cut
 
 has 'verbose' => (
-   documentation => 'Verbosity level: fatal, error, warn, info, debug, trace',
+   documentation => 'Verbosity and logging level: fatal, error, warn, info, debug, trace',
    traits => [ 'Getopt' ],
-   cmd_aliases => [qw/ v /],
+   cmd_aliases => [qw/ v log-level /],
    is => 'rw',
    isa => 'LogLevel',
    required => 1,
