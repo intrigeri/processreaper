@@ -74,6 +74,8 @@ has basedir => (
 
 =head2 after start
 
+Run the daemon infinite loop.
+
 =cut
 after start => sub {
     my $self = shift;

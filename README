@@ -19,9 +19,9 @@ To install this program, run the following commands:
 SUPPORT AND DOCUMENTATION
 
 After installing, you can find documentation for the procreaper program by
-running it with no arguments.
+running it with the --usage option:
 
-    procreaper
+    procreaper --usage
 
 Documentation for the underlying code can be found with the
 perldoc command.

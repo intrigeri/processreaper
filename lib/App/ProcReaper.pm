@@ -157,9 +157,15 @@ has 'usage' => (
     is => 'ro',
     isa => 'Str',
     required => 1,
-    default => "procreaper ( status | restart | stop | start OPTIONS )\n"
+    default => "daemon mode:\n"
+             . "    procreaper start OPTIONS\n"
+             . "    procreaper status\n"
+             . "    procreaper restart\n"
+             . "    procreaper stop"
+             . "standalone mode:\n"
+             . "    procreaper OPTIONS\n"
              . "\n"
-             . "Run procreaper with no arguments for detailed usage information.\n",
+             . "Run 'procreaper --usage' for detailed usage information.\n",
 );
 
 
