@@ -24,8 +24,10 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 =cut
 
 use MooseX::Types::DateTimeX qw(Duration);
+use MooseX::Types::LogLevel  qw(LogLevel);
 use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( LogLevel, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( CodeRef, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
@@ -51,18 +53,67 @@ coerce 'RegexpRef'
         => via { qr/$_/ };
 
 
+=head1 CLASS DATA
+
+=cut
+
+my %loglevelToInt = (
+    nothing => 0,
+    fatal   => 1, error   => 2, warn => 3,
+    info    => 4, debug   => 5, trace   => 6,
+);
+
+=head2 logLevelToInt
+
+Convert log level from text (nothing - trace) to integer (0-6),
+or return undef.
+
+=cut
+sub logLevelToInt {
+    my $self = shift;
+    my $str  = shift;
+
+    if ( exists $loglevelToInt{$str}
+             && defined $loglevelToInt{$str} ) {
+        return $loglevelToInt{$str};
+    }
+
+    return;
+}
+
+my @intToLogLevel = qw( nothing fatal error warn info debug trace );
+
+=head2 intToLogLevel
+
+Convert log level from integer (0-6) to text (nothing - trace),
+or return undef.
+
+=cut
+sub intToLogLevel {
+    my $self = shift;
+    my $num  = shift;
+
+    if ( exists $intToLogLevel[$num]
+             && defined $intToLogLevel[$num] ) {
+        return $intToLogLevel[$num];
+    }
+
+    return;
+}
+
+
 =head1 ATTRIBUTES
 
 =cut
 
 has 'verbose' => (
-   documentation => 'Set verbosity level to N (0-4)',
+   documentation => 'Verbosity level: fatal, error, warn, info, debug, trace',
    traits => [ 'Getopt' ],
    cmd_aliases => [qw/ v /],
    is => 'rw',
-   isa => 'Int',
+   isa => 'LogLevel',
    required => 1,
-   default => 3,
+   default => 'warn',
 );
 
 has 'dry_run' => (
@@ -223,18 +274,22 @@ sub displayMessage {
     my $self = shift;
     my $level = shift;
     my ($msg) = @_;
-    if ($self->verbose >= $level) {
+
+    my $log_level_num = $self->logLevelToInt($self->verbose);
+
+    if ( defined $log_level_num
+         && $log_level_num >= $level ) {
         say($msg);
     }
 }
 
-=head2 error
+=head2 fatal
 
 Display message if verbose >= 1, then exit.
 The first argument is the exit code.
 
 =cut
-sub error   {
+sub fatal   {
     my $self = shift;
     my $code = shift;
 
@@ -242,26 +297,40 @@ sub error   {
     exit($code);
 }
 
-=head2 warning
+=head2 error
 
 Display message if verbose >= 2.
 
 =cut
-sub warning { my $self = shift; $self->displayMessage(2, @_); }
+sub error   { my $self = shift; $self->displayMessage(2, @_); }
 
-=head2 info
+=head2 warn
 
 Display message if verbose >= 3.
 
 =cut
-sub info    { my $self = shift; $self->displayMessage(3, @_); }
+sub warn { my $self = shift; $self->displayMessage(3, @_); }
 
-=head2 debug
+=head2 info
 
 Display message if verbose >= 4.
 
 =cut
-sub debug   { my $self = shift; $self->displayMessage(4, @_); }
+sub info    { my $self = shift; $self->displayMessage(4, @_); }
+
+=head2 debug
+
+Display message if verbose >= 5.
+
+=cut
+sub debug   { my $self = shift; $self->displayMessage(5, @_); }
+
+=head2 trace
+
+Display message if verbose >= 6.
+
+=cut
+sub trace   { my $self = shift; $self->displayMessage(6, @_); }
 
 =head2 isOldEnough
 
@@ -341,7 +410,7 @@ sub killProcesses {
         $self->info("Killing " . $pid);
         unless ($self->dry_run) {
             $_->kill(15)
-                or $self->warning("Could not send signal 15 to process $pid");
+                or $self->warn("Could not send signal 15 to process $pid");
         }
     } grep { $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
 }

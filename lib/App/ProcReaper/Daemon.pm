@@ -21,6 +21,8 @@ extends 'App::ProcReaper';
 with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
+use Sys::Syslog qw(:standard :macros);
+
 =head1 ATTRIBUTES
 
 =cut
@@ -121,8 +123,19 @@ around displayMessage => sub {
         return $self->logMessage($level, $msg);
     }
 
-    return undef;
+    return;
 };
+
+=head1 CONSTRUCTORS
+
+=cut
+
+=head2 BUILD
+
+=cut
+sub BUILD {
+    openlog('procreaper', 'ndelay,pid', LOG_DAEMON);
+}
 
 
 =head1 METHODS
@@ -131,16 +144,21 @@ around displayMessage => sub {
 
 =head2 logMessage
 
-FIXME
+Log a message to syslog.
 
 =cut
 sub logMessage {
-    my $self  = shift;
-    my $level = shift;
-    my $msg   = shift;
+    my $self      = shift;
+    my $level_num = shift;
+    my $msg       = shift;
 
-    # FIXME: implement me!
-    return 1;
+    my $level_str = $self->intToLogLevel($level_num);
+
+    if ( defined $level_str ) {
+        return syslog($level_str, $msg);
+    }
+
+    return;
 }
 
 =head1 COPYRIGHT
