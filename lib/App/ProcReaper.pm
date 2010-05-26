@@ -71,8 +71,8 @@ has 'verbose' => (
 
 # FIXME:
 # - require at least one of the include_* selectors instead of age
-# - when one the status, stop and restart commands is called, no such selector
-#   should be required needed
+# - when one of the status, stop and restart commands is called, no such selector
+#   should be required
 # - the package description will then need to be updated accordingly.
 has 'age' => (
     documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
