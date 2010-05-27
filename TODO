@@ -1,5 +1,9 @@
 -*- mode: markdown; -*-
 
+# misc
+
+- use MooseX::StrictConstructor;
+
 # Debian package
 
 - Write long package description.
