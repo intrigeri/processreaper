@@ -59,28 +59,20 @@ has 'command' => (
 );
 
 # hide a few attributes of MooseX::Daemonize from getopt
-has progname => (
+has '+progname' => (
     metaclass => 'NoGetopt',
-    default => 'procreaper',
-    is => 'ro',
 );
 
-has pidbase => (
+has '+pidbase' => (
     metaclass => 'NoGetopt',
-    default => '/var/run',
-    is => 'ro',
 );
 
-has stop_timeout => (
+has '+stop_timeout' => (
     metaclass => 'NoGetopt',
-    default => 2,
-    is => 'ro',
 );
 
-has basedir => (
+has '+basedir' => (
     metaclass => 'NoGetopt',
-    default   => '/',
-    is        => 'ro',
 );
 
 
