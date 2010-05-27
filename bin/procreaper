@@ -6,8 +6,8 @@ use warnings;
 use FindBin;
 use lib "$FindBin::Bin/../lib";
 
-use App::ProcReaper;
 use App::ProcReaper::Daemon;
+use App::ProcReaper::Standalone;
 
 if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|stop)$/) {
     # daemon mode
@@ -36,7 +36,7 @@ if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|stop)$/) {
 }
 else {
     # standalone mode
-    my $app = App::ProcReaper->new_with_options();
+    my $app = App::ProcReaper::Standalone->new_with_options();
 
     my @commands = @{$app->extra_argv};
     if (@commands > 0) {
@@ -44,5 +44,5 @@ else {
                       . "\n\n" . $app->usage );
     }
 
-    $app->reap();
+    $app->run();
 }

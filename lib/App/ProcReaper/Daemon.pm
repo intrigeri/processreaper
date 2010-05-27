@@ -21,6 +21,7 @@ extends 'App::ProcReaper';
 with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
+use App::ProcReaper::Job;
 use Sys::Syslog qw(:standard :macros);
 
 =head1 ATTRIBUTES
@@ -36,6 +37,16 @@ has 'delay' => (
     coerce => 1,
     required => 1,
     default => '5 minutes',
+);
+
+has 'jobs' => (
+    documentation => "The list of App::ProcReaper::Job's to run",
+    traits => [ 'NoGetopt' ],
+    isa => 'ArrayRef[App::ProcReaper::Job]',
+    is => 'rw',
+    coerce => 0,
+    required => 1,
+    default => sub { [] },
 );
 
 has 'command' => (
@@ -85,26 +96,9 @@ after start => sub {
     return unless $self->is_daemon;
 
     while (1) {
-        $self->reap();
+        $self->runJobs();
         sleep $self->delay->in_units('seconds');
     }
-};
-
-=head2 around hasEnoughSelectors
-
-There is no need for a selector option with the status/stop commands.
-
-=cut
-around hasEnoughSelectors => sub {
-    my $inner = shift;
-    my $self = shift;
-
-    if ( $self->command =~ /^(status|stop)$/ ) {
-        return 1;
-    }
-
-    # hasEnoughSelectors takes no argument
-    $self->$inner;
 };
 
 =head2 around displayMessage
@@ -141,6 +135,15 @@ sub BUILD {
 =head1 METHODS
 
 =cut
+
+=head2 runJobs
+
+=cut
+sub runJobs {
+    my $self = shift;
+
+    map { $_->run() } @{$self->jobs};
+}
 
 =head2 logMessage
 
