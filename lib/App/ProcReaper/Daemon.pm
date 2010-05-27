@@ -24,6 +24,7 @@ with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Job;
 use Sys::Syslog qw(:standard :macros);
 
+
 =head1 ATTRIBUTES
 
 =cut
@@ -42,9 +43,9 @@ has 'delay' => (
 has 'jobs' => (
     documentation => "The list of App::ProcReaper::Job's to run",
     traits => [ 'NoGetopt' ],
-    isa => 'ArrayRef[App::ProcReaper::Job]',
+    isa => 'App::ProcReaper::ArrayRefOfJobs',
     is => 'rw',
-    coerce => 0,
+    coerce => 1,
     required => 1,
     default => sub { [] },
 );

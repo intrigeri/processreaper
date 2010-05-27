@@ -28,9 +28,29 @@ use DateTime::Duration;
 use Proc::ProcessTable;
 
 
-=head1 TYPE CONSTRAINTS
+=head1 TYPES
 
 =cut
+
+subtype 'App::ProcReaper::ArrayRefOfJobs'
+    => as 'ArrayRef[App::ProcReaper::Job]'
+    => message { "This is not a valid list of jobs." };
+
+
+=head1 TYPE CONSTRAINTS AND COERCIONS
+
+=cut
+
+coerce 'App::ProcReaper::ArrayRefOfJobs'
+    => from 'ArrayRef'
+        => via {
+             [
+               map {
+                 App::ProcReaper::Job->new($_)
+               } @{$_}
+             ]
+           };
+
 coerce 'CodeRef'
     => from 'Str'
         => via { eval $_ };
