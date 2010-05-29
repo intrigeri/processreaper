@@ -2,7 +2,14 @@
 
 # misc
 
-- add the restart command to the daemon
+- use attribute triggers instead of "after" modifiers
+
+# documentation
+
+## daemon
+
+- make it clear which options can be used on the command line, and
+  which ones must be set in the config file
 
 # Debian package
 
