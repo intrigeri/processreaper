@@ -9,6 +9,7 @@ Build-Depends-Indep: libconfig-any-perl (>= 0.10), libdatetime-perl,
  libmoosex-types-datetime-perl (>= 0.03),
  libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44),
  libtest-perl-critic-perl (>= 1.01), perl (>= 5.10.0)
+ libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl
 Maintainer: intrigeri <intrigeri@boum.org>
 Standards-Version: 3.8.4
 Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
@@ -20,7 +21,8 @@ Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
  libmoose-perl (>= 0.54), libmoosex-daemonize-perl (>= 0.10),
  libmoosex-getopt-perl (>= 0.18), libmoosex-strictconstructor-perl (>= 0.06),
  libmoosex-types-datetime-perl (>= 0.03),
- libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44)
+ libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44),
+ libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl
 Description: kill processes based on their age and other criteria
  FIXME
  .
