@@ -40,10 +40,9 @@ has configfile => (
     default => File::Spec->catfile( '/', 'etc', 'procreaper', 'daemon.yml'),
 );
 
-has 'delay' => (
+has 'every' => (
     documentation => 'Time to wait between each pass (must be understandable by Time::Duration::Parse)',
-    traits => [ 'Getopt' ],
-    cmd_flag => 'every',
+    traits => [ 'NoGetopt' ],
     isa => Duration,
     is => 'rw',
     coerce => 1,
@@ -101,7 +100,7 @@ after start => sub {
 
     while (1) {
         $self->runJobs();
-        sleep $self->delay->in_units('seconds');
+        sleep $self->every->in_units('seconds');
     }
 };
 
