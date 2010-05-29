@@ -33,6 +33,7 @@ use MooseX::Types::Path::Class qw( File Dir );
 =cut
 
 has configfile => (
+    documentation => 'Configuration file to read',
     is => 'rw',
     isa => File,
     coerce => 1,
@@ -42,6 +43,7 @@ has configfile => (
 );
 
 has configdir => (
+    documentation => 'Directory where the configuration file can be found',
     is => 'ro',
     isa => Dir,
     coerce => 1,
@@ -77,8 +79,17 @@ has 'command' => (
     required => 1,
 );
 
+# add/change documentation for some inherited attributes
 has '+verbose' => (
     documentation => 'Logging level: fatal, error, warn, info, debug, trace',
+);
+
+has '+foreground' => (
+    documentation => "Do not fork into background",
+);
+
+has '+pidfile' => (
+    documentation => "File where the daemon PID shall be written",
 );
 
 # hide a few attributes of MooseX::Daemonize from getopt
