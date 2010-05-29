@@ -224,7 +224,7 @@ Do the real work.
 sub run {
     my $self = shift;
 
-    $self->debug("In App::ProcReaper::Job::run for job " . $self->name . " (dry_run=" . $self->dry_run . ")");
+    $self->debug("In App::ProcReaper::Job::run for job '" . $self->name . "' (dry_run=" . $self->dry_run . ")");
     $self->killProcesses();
 }
 
@@ -311,7 +311,7 @@ sub killProcesses {
 
     map {
         my $pid = $_->pid;
-        $self->info("job " . $self->name . ": killing " . $_->cmndline . "[$pid] uid=" . $_->uid . " gid=" . $_->gid);
+        $self->info("job '" . $self->name . "': killing " . $_->cmndline . "[$pid] (uid=" . $_->uid . ", gid=" . $_->gid . ')');
         unless ($self->dry_run) {
             $_->kill(15)
                 or $self->warn("Could not send signal 15 to process $pid");
