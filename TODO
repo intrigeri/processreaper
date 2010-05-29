@@ -1,10 +1,5 @@
 -*- mode: markdown; -*-
 
-# misc
-
-- make the daemon reload its configuration on SIGHUP, and enable the
-  reload part of the init script
-
 # documentation
 
 ## daemon
@@ -15,3 +10,5 @@
 # Debian package
 
 - Write long package description.
+
+# misc
