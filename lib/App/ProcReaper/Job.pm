@@ -22,7 +22,7 @@ MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 use Moose;
 with 'App::ProcReaper::HasVerbose';
 with 'App::ProcReaper::HasLogger';
-with 'App::ProcReaper::DryRun';
+with 'App::ProcReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
 use Moose::Util::TypeConstraints;

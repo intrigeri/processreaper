@@ -30,7 +30,7 @@ use Moose;
 use MooseX::StrictConstructor;
 with 'App::ProcReaper::HasVerbose';
 with 'App::ProcReaper::HasLogger';
-with 'App::ProcReaper::DryRun';
+with 'App::ProcReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
 

@@ -1,8 +1,8 @@
-package App::ProcReaper::DryRun;
+package App::ProcReaper::HasDryRun;
 
 =head1 NAME
 
-App::ProcReaper::DryRun - dry run settings role for App::ProcReaper
+App::ProcReaper::HasDryRun - dry run settings role for App::ProcReaper
 
 =cut
 
@@ -36,4 +36,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no Moose;
-1; # End of App::ProcReaper::DryRun
+1; # End of App::ProcReaper::HasDryRun

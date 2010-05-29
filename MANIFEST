@@ -15,12 +15,12 @@ inc/Module/Install/Win32.pm
 inc/Module/Install/WriteAll.pm
 lib/App/ProcReaper.pm
 lib/App/ProcReaper/Daemon.pm
-lib/App/ProcReaper/DryRun.pm
+lib/App/ProcReaper/HasDryRun.pm
 lib/App/ProcReaper/HasLogger.pm
+lib/App/ProcReaper/HasVerbose.pm
 lib/App/ProcReaper/Job.pm
 lib/App/ProcReaper/Logger.pm
 lib/App/ProcReaper/Standalone.pm
-lib/App/ProcReaper/HasVerbose.pm
 lib/MooseX/Types/LogLevel.pm
 MANIFEST
 META.yml
