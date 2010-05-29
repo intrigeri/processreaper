@@ -177,7 +177,12 @@ sub runJobs {
     map { $_->run() } @{$self->jobs};
 }
 
+=head2 readConfigFile
 
+Read configuration from the file passed as a parameter
+and apply it to the object.
+
+=cut
 sub readConfigFile {
     my $self = shift;
     my $file = shift;
