@@ -27,7 +27,7 @@ has 'verbose' => (
    is => 'rw',
    isa => 'LogLevel',
    required => 1,
-   default => 'warn',
+   default => 'info',
 );
 
 
