@@ -10,3 +10,7 @@
 # Debian package
 
 # misc
+
+- Don't require to specify --configfile when it is in the default
+  directory, whatever its extension is: try to find a daemon.* file
+  supported by Config::Any.
