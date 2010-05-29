@@ -254,8 +254,10 @@ sub readConfigFile {
                     && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
                 $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
             }
-            $self->$_($raw_config->{$_})
-                or $self->fatal(4, "Could not set parameter: $_.");
+            else {
+                $self->$_($raw_config->{$_})
+                    or $self->fatal(4, "Could not set parameter: $_.");
+            }
         }
         else {
             $self->fatal(5, "Invalid parameter ($_) in configuration file.");
