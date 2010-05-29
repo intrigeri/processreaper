@@ -1,5 +1,9 @@
 -*- mode: markdown; -*-
 
+# misc
+
+- how does the daemon handle SIGHUP?
+
 # documentation
 
 ## daemon
