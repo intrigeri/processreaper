@@ -3,7 +3,7 @@ package App::ProcReaper::HasLogger;
 use Moose::Role;
 
 requires 'verbose';
-
+with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Logger;
 
 =head1 ATTRIBUTES
@@ -13,6 +13,7 @@ use App::ProcReaper::Logger;
 has 'logger' => (
     is       => 'rw',
     isa      => 'App::ProcReaper::Logger',
+    traits => [ 'NoGetopt' ],
     required => 1,
     handles  => [ qw( syslog fatal error warn info debug ) ],
     default  => sub { App::ProcReaper::Logger->new() },
