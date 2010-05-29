@@ -74,41 +74,46 @@ has 'jobs' => (
 
 has 'command' => (
     documentation => 'The start/stop/restart/status passed on the command line',
-    traits => [ 'NoGetopt' ],
+    traits => [ 'NoGetopt', 'NoConfigFile' ],
     isa => 'Str',
     is => 'ro',
     required => 1,
 );
 
-# add/change documentation for some inherited attributes
+# slightly change some inherited attributes
 has '+verbose' => (
     documentation => 'Logging level: fatal, error, warn, info, debug, trace',
 );
 
 has '+foreground' => (
     documentation => "Do not fork into background",
+    traits        => [qw/NoConfigFile/],
+);
+
+has '+pidbase' => (
+    documentation => 'Directory where the daemon PID file shall be written',
+    traits        => [qw/NoConfigFile/],
 );
 
 has '+pidfile' => (
     documentation => "File where the daemon PID shall be written",
+    traits        => [qw/NoConfigFile/],
 );
 
-# hide a few attributes of MooseX::Daemonize from getopt
 has '+progname' => (
     metaclass => 'NoGetopt',
     default   => 'procreaper',
-);
-
-has '+pidbase' => (
-    metaclass => 'NoGetopt',
+    traits        => [qw/NoConfigFile/],
 );
 
 has '+stop_timeout' => (
     metaclass => 'NoGetopt',
+    traits        => [qw/NoConfigFile/],
 );
 
 has '+basedir' => (
     metaclass => 'NoGetopt',
+    traits        => [qw/NoConfigFile/],
 );
 
 
@@ -244,6 +249,11 @@ sub readConfigFile {
         # FIXME: check the attribute to make sure it is rw, so that error
         # messages on unknown / RO attributes are more clear.
         if (App::ProcReaper::Daemon->can($_)) {
+            my $attr = $self->meta->get_attribute($_);
+            if (defined $attr
+                    && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+            }
             $self->$_($raw_config->{$_})
                 or $self->fatal(4, "Could not set parameter: $_.");
         }

@@ -88,8 +88,10 @@ The following command-line options are specific to the daemon mode:
 
     --configfile              Configuration file to read
     --configdir               Directory where the configuration file can be found
-    --pidfile                 File where the daemon PID shall be written
     -f, --foreground          Do not fork into background
+    --pidfile                 File where the daemon PID shall be written
+    --pidbase                 Directory where the daemon PID file
+                              shall be written
 
 These settings can be set in the daemon configuration file:
 
