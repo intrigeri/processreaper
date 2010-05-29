@@ -4,6 +4,8 @@ facility: LOG_LOCAL0
 jobs:
   - name: oldzsh
     include_cmd: ^zsh$
-    age: 2 hours
+    age: 30 days
+    dry_run: 0
   - name: everyzsh
     include_cmd: ^zsh$
+    dry_run: 1

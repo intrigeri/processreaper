@@ -201,7 +201,7 @@ Do the real work.
 sub run {
     my $self = shift;
 
-    $self->debug("In App::ProcReaper::Job::run");
+    $self->debug("In App::ProcReaper::Job::run for job " . $self->name . " (dry_run=" . $self->dry_run . ")");
     $self->killProcesses();
 }
 

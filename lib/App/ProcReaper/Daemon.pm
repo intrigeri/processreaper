@@ -152,9 +152,12 @@ sub BUILD {
 
         $self->readConfigFile();
 
-        # propagate the dry_run and verbose attributes, as well as the
-        # logger object, to each job
-        map { $_->dry_run($self->dry_run) } @{$self->jobs};
+        # propagate the dry_run attribute, when true, to each job
+        if ($self->dry_run) {
+            map { $_->dry_run(1) } @{$self->jobs};
+        }
+
+        # propagate the verbose attribute and logger object to each job
         map { $_->verbose($self->verbose) } @{$self->jobs};
         map { $_->logger($self->logger) }   @{$self->jobs};
 
