@@ -1,5 +1,12 @@
 Revision history for App-ProcReaper
 
+0.2     20100530
+        * Added daemon mode: multiple jobs can be defined in the
+          configuration file, syslog support, initscript.
+        * Require a selector option unless using the daemon
+          stop/status/restart commands.
+        * Added quite thorough documentation.
+
 0.01    20100525
         First version, released on an unsuspecting world.
 
