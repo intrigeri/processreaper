@@ -39,7 +39,9 @@ with 'MooseX::Getopt::Dashes';
 =cut
 
 has 'usage' => (
+    documentation => 'Display usage information',
     traits => [ 'Getopt' ],
+    cmd_aliases => [qw/ h ? help /],
     is => 'ro',
     isa => 'Str',
     required => 1,
