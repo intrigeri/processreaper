@@ -248,6 +248,7 @@ sub readConfigFile {
     map {
         # FIXME: check the attribute to make sure it is rw, so that error
         # messages on unknown / RO attributes are more clear.
+        # How? Moose::Meta::Attribute has no is_rw, is_ro or similar method :/
         if (App::ProcReaper::Daemon->can($_)) {
             my $attr = $self->meta->get_attribute($_);
             if (defined $attr
