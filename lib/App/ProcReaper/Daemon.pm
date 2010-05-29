@@ -76,7 +76,7 @@ has 'command' => (
     documentation => 'The start/stop/restart/status passed on the command line',
     traits => [ 'NoGetopt' ],
     isa => 'Str',
-    is => 'rw',
+    is => 'ro',
     required => 1,
 );
 
