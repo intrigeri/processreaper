@@ -13,7 +13,7 @@ use App::ProcReaper::Logger;
 has 'logger' => (
     is       => 'rw',
     isa      => 'App::ProcReaper::Logger',
-    traits => [ 'NoGetopt' ],
+    traits => [ 'NoGetopt', 'NoConfigFile' ],
     required => 1,
     handles  => [ qw( syslog facility fatal error warn info debug ) ],
     default  => sub { App::ProcReaper::Logger->new() },
