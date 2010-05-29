@@ -1,6 +1,7 @@
 .perltidyrc
 bin/procreaper
 Changes
+examples/daemon.yml
 inc/Module/AutoInstall.pm
 inc/Module/Install.pm
 inc/Module/Install/AutoInstall.pm
@@ -14,6 +15,11 @@ inc/Module/Install/Win32.pm
 inc/Module/Install/WriteAll.pm
 lib/App/ProcReaper.pm
 lib/App/ProcReaper/Daemon.pm
+lib/App/ProcReaper/DryRun.pm
+lib/App/ProcReaper/Job.pm
+lib/App/ProcReaper/Logger.pm
+lib/App/ProcReaper/Standalone.pm
+lib/App/ProcReaper/Verbosity.pm
 lib/MooseX/Types/LogLevel.pm
 MANIFEST
 META.yml
