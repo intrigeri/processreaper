@@ -1,3 +1,5 @@
+-*- mode: markdown; -*-
+
 procreaper kills processes based on various criteria, including:
 
   * age
@@ -15,8 +17,8 @@ For greater ease of use:
   * Durations can be expressed in natural language: they are parsed
     using Time::Duration::Parse.
 
-
 INSTALLATION
+============
 
 For a Debian (Squeeze or newer) system, the dependencies are listed
 the debian/control file.
@@ -30,11 +32,30 @@ To install this program, run the following commands:
 
 
 SUPPORT AND DOCUMENTATION
+=========================
+
+Standalone mode
+---------------
 
 After installing, you can find documentation for the procreaper
 standalone program by running it with the --usage option:
 
     procreaper --usage
+
+Example usage:
+
+    procreaper --dry-run \
+      --age '32 minutes and 12 seconds' \
+      --cmd '^php$' \
+      --exclude-uid '^1004' 
+
+    procreaper --dry-run \
+      --exclude-predicate 'sub { my $proc=shift; $proc->pid eq "1717"; }' \
+      --uid '^111$'
+      --age '2 hours 30 minutes'
+
+Daemon mode
+-----------
 
 The daemon mode basic usage can be found by running the following
 command:
@@ -53,9 +74,9 @@ respectively a custom configuration directory or configuration file.
 
 
 LICENSE AND COPYRIGHT
+=====================
 
 Copyright (C) 2010 intrigeri <intrigeri@boum.org>
 
 This program is released under the following license:
 GNU GPL version 3 or higher.
-
