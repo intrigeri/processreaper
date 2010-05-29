@@ -21,7 +21,7 @@ use Moose::Role;
 with 'MooseX::Getopt::Dashes';
 
 has 'verbose' => (
-   documentation => 'Verbosity and logging level: fatal, error, warn, info, debug, trace',
+   documentation => 'Verbosity: fatal, error, warn, info, debug, trace',
    traits => [ 'Getopt' ],
    cmd_aliases => [qw/ v /],
    is => 'rw',

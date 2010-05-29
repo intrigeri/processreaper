@@ -77,6 +77,10 @@ has 'command' => (
     required => 1,
 );
 
+has '+verbose' => (
+    documentation => 'Logging level: fatal, error, warn, info, debug, trace',
+);
+
 # hide a few attributes of MooseX::Daemonize from getopt
 has '+progname' => (
     metaclass => 'NoGetopt',
