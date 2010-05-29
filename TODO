@@ -2,7 +2,8 @@
 
 # misc
 
-- how does the daemon handle SIGHUP?
+- make the daemon reload its configuration on SIGHUP, and enable the
+  reload part of the init script
 
 # documentation
 
@@ -14,4 +15,3 @@
 # Debian package
 
 - Write long package description.
-- Add an init script.
