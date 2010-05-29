@@ -159,7 +159,7 @@ sub BUILD {
 
         # propagate the verbose attribute and logger object to each job
         map { $_->verbose($self->verbose) } @{$self->jobs};
-        map { $_->logger($self->logger) }   @{$self->jobs};
+        map { $_->logger($self->logger)   } @{$self->jobs};
 
         $self->debug(Dumper($self));
     }
