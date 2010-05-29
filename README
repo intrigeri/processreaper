@@ -1,12 +1,25 @@
-App-ProcReaper
+procreaper kills processes based on various criteria, including:
+
+  * age
+  * regexp of included / excluded UID
+  * regexp of included / excluded command line
+  * any custom predicate written in Perl.
+
+procreaper can either be used as a standalone command or as a daemon
+that acts on a regular basis.
+
+For greater ease of use:
+
+  * The daemon configuration can be written in any format supported
+    by Config::Any: YAML, XML, Apache-style and more!
+  * Durations can be expressed in natural language: they are parsed
+    using Time::Duration::Parse.
+
 
 INSTALLATION
 
-To install the dependencies on a Debian system, run the following command:
-
-	apt-get install \
-		perl-modules libproc-processtable-perl libmoose-perl \
-		libmoosex-getopt-perl libmoosex-types-datetime-perl
+For a Debian (Squeeze or newer) system, the dependencies are listed
+the debian/control file.
 
 To install this program, run the following commands:
 
@@ -18,15 +31,15 @@ To install this program, run the following commands:
 
 SUPPORT AND DOCUMENTATION
 
-After installing, you can find documentation for the procreaper program by
-running it with the --usage option:
+After installing, you can find documentation for the procreaper
+standalone program by running it with the --usage option:
 
     procreaper --usage
 
-Documentation for the underlying code can be found with the
-perldoc command.
+The daemon mode basic usage can be found by running the following
+command:
 
-    perldoc App::ProcReaper
+    procreaper start --usage
 
 
 LICENSE AND COPYRIGHT
