@@ -7,3 +7,8 @@
 # misc
 
 - git grep FIXME
+- keep global daemon configuration in daemon.conf and move jobs
+  definition to /etc/procreaper/jobs.d/ ? this would make
+  configuration easier and A::P::Daemon could easily create
+  a new ::Job object at a time... with the possibility to check the
+  NoConfigFile trait e.g. for the logger attribute.
