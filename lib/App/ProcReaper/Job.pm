@@ -173,9 +173,8 @@ sub BUILD {
     $self->hasEnoughSelectors()
         || $self->fatal(
             2,
-            "At least one selector (age, cmd, uid, predicate) must be provided.\n\n"
-                . $self->usage
-            );
+            "At least one selector (age, cmd, uid, predicate) must be provided."
+        );
 }
 
 =head2 hasEnoughSelectors
@@ -197,6 +196,24 @@ sub hasEnoughSelectors {
     return 0;
 }
 
+
+=head1 METHOD MODIFIERS
+
+=cut
+
+=head2 around fatal
+
+Prepend the fatal message with useful information.
+
+=cut
+around 'fatal' => sub {
+    my $inner = shift;
+    my $self  = shift;
+    my $code  = shift;
+    my @msg   = @_;
+
+    $inner->($self, $code, '(Job ' . $self->name . ') ' . join(' ', @msg));
+};
 
 =head1 METHODS
 
