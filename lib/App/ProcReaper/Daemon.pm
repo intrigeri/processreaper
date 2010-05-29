@@ -142,6 +142,7 @@ after is_daemon => sub {
 The post-construction method.
 
 - Read and validate configuration from file.
+- Propagate settings to the configured jobs.
 
 =cut
 sub BUILD {
