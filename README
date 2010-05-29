@@ -41,6 +41,16 @@ command:
 
     procreaper start --usage
 
+The daemon configuration file configuration file must be created
+before running it, using any format supported by Config::Any.
+
+See the example configuration files in examples/ for hints.
+
+The daemon configuration file must be saved to
+/etc/procreaper/daemon.EXTENSION, e.g. /etc/procreaper/daemon.yml.
+The --configdir and --configfile options can be used to set
+respectively a custom configuration directory or configuration file.
+
 
 LICENSE AND COPYRIGHT
 

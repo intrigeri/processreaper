@@ -25,7 +25,7 @@ with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Job;
 use Config::Any ();
 use Data::Dumper;
-use MooseX::Types::Path::Class qw( File );
+use MooseX::Types::Path::Class qw( File Dir );
 
 
 =head1 ATTRIBUTES
@@ -33,11 +33,20 @@ use MooseX::Types::Path::Class qw( File );
 =cut
 
 has configfile => (
-    is => 'ro',
+    is => 'rw',
     isa => File,
     coerce => 1,
+    required => 0,
+    default => undef,
+    predicate => 'has_configfile',
+);
+
+has configdir => (
+    is => 'ro',
+    isa => Dir,
+    coerce => 1,
     required => 1,
-    default => File::Spec->catfile( '/', 'etc', 'procreaper', 'daemon.yml'),
+    default => File::Spec->catdir( '/', 'etc', 'procreaper' ),
 );
 
 has 'every' => (
@@ -140,7 +149,7 @@ sub BUILD {
 
     if ( $self->command =~ /^(start|restart)$/ ) {
 
-        $self->readConfigFile($self->configfile);
+        $self->readConfigFile();
 
         # propagate the dry_run and verbose attributes, as well as the
         # logger object, to each job
@@ -170,27 +179,45 @@ sub runJobs {
 
 =head2 readConfigFile
 
-Read configuration from the file passed as a parameter
-and apply it to the object.
+Read configuration from file, and apply it to the object.
+
+If the configfile attribute is set, read configuration from that file.
+Else, try to find a configuration file written in a supported format,
+called daemon.EXT, lying in $self->configdir.
 
 =cut
 sub readConfigFile {
     my $self = shift;
-    my $file = shift;
 
-    my $raw_cfany = Config::Any->load_files({
-        use_ext => 1,
-        files => [ $file ]
-    } );
+    my $raw_cfany;
+    my $raw_config;
 
-    unless ( $raw_cfany->[0] && exists $raw_cfany->[0]->{$file} ) {
-        $self->fatal(3, "Specified configfile ($file) does not exist, "
-                         . "is empty, or is not readable.");
+    if ($self->has_configfile) {
+        $raw_cfany = Config::Any->load_files({
+            use_ext => 1,
+            files => [ $self->configfile ],
+        } );
+        unless ( $raw_cfany->[0] && exists $raw_cfany->[0]->{$self->configfile} ) {
+            $self->fatal(3, "Specified configfile ($self->configfile) does not exist, "
+                             . "is empty, or is not readable.");
+        }
+    }
+    else {
+        $raw_cfany = Config::Any->load_stems({
+            use_ext => 1,
+            stems => [ File::Spec->catfile($self->configdir, 'daemon') ],
+        } );
+        my @keys = keys %{$raw_cfany->[0]};
+        unless ( $raw_cfany->[0] && @keys > 0 && exists $keys[0] ) {
+            $self->fatal(3, "No supported configuration file could be found in "
+                             . $self->configdir );
+        }
+        $self->configfile($keys[0]);
     }
 
-    my $raw_config = $raw_cfany->[0]->{$file};
+    $raw_config = $raw_cfany->[0]->{$self->configfile};
 
-    die "configfile must represent a hash structure"
+    die "The configuration file must represent a hash structure"
         unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
 
     map {

@@ -2,14 +2,12 @@
 #
 #   Note: the daemon configuration file configuration file must be
 #   created first, using any format supported by Config::Any.
-#   The default is to use YAML: /etc/procreaper/daemon.yml; when using
-#   another format, and thus another file extension, the configuration
-#   file path must be provided using --configfile; see examples below.
+#   It must be saved to /etc/procreaper/daemon.EXTENSION, e.g.
+#   /etc/procreaper/daemon.yml.
 #
 #START_PROCREAPER_DAEMON=yes
 
-# Uncomment to pass additional options to the procreaper daemon on startup
+# Uncomment to pass additional startup options to the procreaper daemon
 #
-#PROCREAPER_OPTS="--verbose debug"
-#PROCREAPER_OPTS="--verbose error --configfile /etc/procreaper/daemon.ini"
-#PROCREAPER_OPTS="--configfile /etc/procreaper/daemon.xml"
+#PROCREAPER_OPTS="--verbose debug --configdir  /alternative/config/dir"
+#PROCREAPER_OPTS="--verbose error --configfile /etc/procreaper/alternative-daemon.xml"
