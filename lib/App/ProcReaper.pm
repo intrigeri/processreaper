@@ -46,6 +46,7 @@ has 'usage' => (
     default => "daemon mode:\n"
              . "    procreaper start OPTIONS\n"
              . "    procreaper status\n"
+             . "    procreaper restart OPTIONS\n"
              . "    procreaper stop"
              . "standalone mode:\n"
              . "    procreaper OPTIONS\n"
@@ -65,7 +66,7 @@ of the daemon commands.
 
 =cut
 sub _usage_format {
-    return "usage: %c ( status | stop | start %o )";
+    return "usage: %c ( status | restart | stop | start %o )";
 }
 
 =head1 AUTHOR

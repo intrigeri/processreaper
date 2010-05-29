@@ -9,7 +9,7 @@ use lib "$FindBin::Bin/../lib";
 use App::ProcReaper::Daemon;
 use App::ProcReaper::Standalone;
 
-if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|stop)$/) {
+if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
     # daemon mode
     my $daemon = App::ProcReaper::Daemon->new_with_options( command => $ARGV[0] );
 
@@ -20,6 +20,7 @@ if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|stop)$/) {
 
         $daemon->start   if $command eq 'start';
         $daemon->status  if $command eq 'status';
+        $daemon->restart if $command eq 'restart';
         $daemon->stop    if $command eq 'stop';
 
         $daemon->warn($daemon->status_message);

@@ -61,7 +61,7 @@ has 'jobs' => (
 );
 
 has 'command' => (
-    documentation => 'The start/stop/status passed on the command line',
+    documentation => 'The start/stop/restart/status passed on the command line',
     traits => [ 'NoGetopt' ],
     isa => 'Str',
     is => 'rw',
@@ -137,7 +137,7 @@ The post-construction method.
 sub BUILD {
     my $self  = shift;
 
-    if ( $self->command eq 'start' ) {
+    if ( $self->command =~ /^(start|restart)$/ ) {
 
         $self->readConfigFile($self->configfile);
 
