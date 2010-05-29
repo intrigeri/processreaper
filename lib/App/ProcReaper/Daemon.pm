@@ -71,6 +71,7 @@ has 'command' => (
 # hide a few attributes of MooseX::Daemonize from getopt
 has '+progname' => (
     metaclass => 'NoGetopt',
+    default   => 'procreaper',
 );
 
 has '+pidbase' => (
