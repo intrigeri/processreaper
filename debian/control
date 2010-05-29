@@ -24,6 +24,19 @@ Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
  libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44),
  libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl
 Description: kill processes based on their age and other criteria
- FIXME
+ procreaper kills processes based on various criteria, including:
  .
- FIXME
+  * age
+  * regexp of included / excluded UID
+  * regexp of included / excluded command line
+  * any custom predicate written in Perl.
+ .
+ procreaper can either be used as a standalone command or as a daemon
+ that acts on a regular basis.
+ .
+ For greater ease of use:
+ .
+  * The daemon configuration can be written in any format supported
+    by Config::Any: YAML, XML, Apache-style and more!
+  * Durations can be expressed in natural language: they are parsed
+    using Time::Duration::Parse.
