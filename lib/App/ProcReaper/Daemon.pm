@@ -241,6 +241,8 @@ sub readConfigFile {
         unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
 
     map {
+        # FIXME: check the attribute to make sure it is rw, so that error
+        # messages on unknown / RO attributes are more clear.
         if (App::ProcReaper::Daemon->can($_)) {
             $self->$_($raw_config->{$_})
                 or $self->fatal(4, "Could not set parameter: $_.");
