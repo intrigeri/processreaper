@@ -8,7 +8,7 @@ MooseX::Types::LogLevel - LogLevel type for Moose
 
 use Moose::Util::TypeConstraints;
 
-my @loglevels = qw( nothing fatal error warn info debug trace );
+my @loglevels = qw( nothing fatal error warn info debug );
 
 enum 'LogLevel' => @loglevels;
 

@@ -22,12 +22,22 @@ with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
 use App::ProcReaper::Job;
-use Sys::Syslog qw(:standard :macros);
+use Config::Any ();
+use Data::Dumper;
+use MooseX::Types::Path::Class qw( File );
 
 
 =head1 ATTRIBUTES
 
 =cut
+
+has configfile => (
+    is => 'ro',
+    isa => File,
+    coerce => 1,
+    required => 1,
+    default => File::Spec->catfile( '/', 'etc', 'procreaper', 'daemon.yml'),
+);
 
 has 'delay' => (
     documentation => 'Time to wait between each pass (must be understandable by Time::Duration::Parse)',
@@ -94,23 +104,32 @@ after start => sub {
     }
 };
 
-=head2 around displayMessage
+=head2 after is_daemon
+
+When the is_daemon attribute changes, accordingly set the syslog one.
 
 =cut
-around displayMessage => sub {
-    my $inner = shift;
-    my $self  = shift;
-    my $level = shift;
-    my ($msg) = @_;
+after is_daemon => sub {
+    my $self = shift;
 
-    if ( $self->foreground || ! $self->is_daemon ) {
-        return $self->$inner($level, $msg);
+    if (@_) {
+        if ($self->is_daemon && ! $self->foreground) {
+            $self->syslog(1);
+        }
     }
-    else {
-        return $self->logMessage($level, $msg);
-    }
+};
 
-    return;
+=head2 after syslog
+
+When the syslog attribute changes, propagate it to each job.
+
+=cut
+after syslog => sub {
+    my $self = shift;
+
+    if (@_) {
+        map { $_->syslog($self->syslog) } @{$self->jobs};
+    }
 };
 
 =head1 CONSTRUCTORS
@@ -119,11 +138,29 @@ around displayMessage => sub {
 
 =head2 BUILD
 
+The post-construction method.
+
+- Read and validate configuration from file.
+
 =cut
 sub BUILD {
-    openlog('procreaper', 'ndelay,pid', LOG_DAEMON);
+    my $self  = shift;
+
+    if ( $self->command eq 'start' ) {
+
+        $self->readConfigFile($self->configfile);
+
+        # propagate the dry_run and verbose attributes to each job
+        map { $_->dry_run($self->dry_run) } @{$self->jobs};
+        map { $_->verbose($self->verbose) } @{$self->jobs};
+
+        $self->debug(Dumper($self));
+    }
 }
 
+=head1 METHOD MODIFIERS
+
+=cut
 
 =head1 METHODS
 
@@ -135,24 +172,40 @@ sub BUILD {
 sub runJobs {
     my $self = shift;
 
+    $self->debug("In App::ProcReaper::Daemon::runJobs");
+
     map { $_->run() } @{$self->jobs};
 }
 
-=head2 logMessage
 
-Log a message to syslog.
+sub readConfigFile {
+    my $self = shift;
+    my $file = shift;
 
-=cut
-sub logMessage {
-    my $self      = shift;
-    my $level_num = shift;
-    my $msg       = shift;
+    my $raw_cfany = Config::Any->load_files({
+        use_ext => 1,
+        files => [ $file ]
+    } );
 
-    my $level_str = $self->intToLogLevel($level_num);
-
-    if ( defined $level_str ) {
-        return syslog($level_str, $msg);
+    unless ( $raw_cfany->[0] && exists $raw_cfany->[0]->{$file} ) {
+        $self->fatal(3, "Specified configfile ($file) does not exist, "
+                         . "is empty, or is not readable.");
     }
+
+    my $raw_config = $raw_cfany->[0]->{$file};
+
+    die "configfile must represent a hash structure"
+        unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
+
+    map {
+        if (App::ProcReaper::Daemon->can($_)) {
+            $self->$_($raw_config->{$_})
+                or $self->fatal(4, "Could not set parameter: $_.");
+        }
+        else {
+            $self->fatal(5, "Invalid parameter ($_) in configuration file.");
+        }
+    } keys %{$raw_config};
 
     return;
 }

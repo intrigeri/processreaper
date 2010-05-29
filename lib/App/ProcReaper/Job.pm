@@ -20,6 +20,9 @@ MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
 use Moose;
+with 'App::ProcReaper::Verbosity';
+with 'App::ProcReaper::Logger';
+with 'App::ProcReaper::DryRun';
 with 'MooseX::Getopt::Dashes';
 
 use Moose::Util::TypeConstraints;
@@ -63,6 +66,16 @@ coerce 'RegexpRef'
 =head1 ATTRIBUTES
 
 =cut
+
+has 'name' => (
+    documentation => 'The job name',
+    traits => [ 'NoGetopt' ],
+    isa => 'Str',
+    is => 'rw',
+    coerce => 0,
+    required => 1,
+    default => 'Default job',
+);
 
 has 'age' => (
     documentation => 'Kill processes older than age (must be understandable by Time::Duration::Parse)',
@@ -188,6 +201,7 @@ Do the real work.
 sub run {
     my $self = shift;
 
+    $self->debug("In App::ProcReaper::Job::run");
     $self->killProcesses();
 }
 
@@ -264,9 +278,12 @@ a true value.
 sub killProcesses {
     my $self   = shift;
     my $t      = new Proc::ProcessTable;
+
+    $self->debug("In App::ProcReaper::Job::killProcesses");
+
     map {
         my $pid = $_->pid;
-        $self->info("Killing " . $_->cmndline . "[$pid] uid=" . $_->uid . " gid=" . $_->gid);
+        $self->info("job " . $self->name . ": killing " . $_->cmndline . "[$pid] uid=" . $_->uid . " gid=" . $_->gid);
         unless ($self->dry_run) {
             $_->kill(15)
                 or $self->warn("Could not send signal 15 to process $pid");

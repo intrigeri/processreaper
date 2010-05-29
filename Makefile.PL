@@ -6,12 +6,14 @@ author   q{intrigeri <intrigeri@boum.org>};
 license  'GPL-3+';
 
 requires (
+    'Config::Any' => '0.10',
     'DateTime' => '0',
     'Getopt::Long::Descriptive' => '0.081',
     'Moose' => '0.54',
     'MooseX::Daemonize' => '0.10',
     'MooseX::Getopt' => '0.18',
     'MooseX::Types::DateTime' => '0.03',
+    'MooseX::Types::Path::Class' => '0.04',
     'Proc::ProcessTable' => '0.44',
 );
 

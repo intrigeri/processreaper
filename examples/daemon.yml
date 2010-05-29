@@ -1,0 +1,7 @@
+dry_run: 1
+jobs:
+  - name: oldzsh
+    include_cmd: ^zsh$
+    age: 2 hours
+  - name: everyzsh
+    include_cmd: ^zsh$
