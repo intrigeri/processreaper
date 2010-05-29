@@ -1,0 +1,15 @@
+# Uncomment to start the procreaper daemon on system startup.
+#
+#   Note: the daemon configuration file configuration file must be
+#   created first, using any format supported by Config::Any.
+#   The default is to use YAML: /etc/procreaper/daemon.yml; when using
+#   another format, and thus another file extension, the configuration
+#   file path must be provided using --configfile; see examples below.
+#
+#START_PROCREAPER_DAEMON=yes
+
+# Uncomment to pass additional options to the procreaper daemon on startup
+#
+#PROCREAPER_OPTS="--verbose debug"
+#PROCREAPER_OPTS="--verbose error --configfile /etc/procreaper/daemon.ini"
+#PROCREAPER_OPTS="--configfile /etc/procreaper/daemon.xml"
