@@ -117,20 +117,11 @@ after is_daemon => sub {
         if ($self->is_daemon && ! $self->foreground) {
             $self->syslog(1);
         }
+        else {
+            $self->syslog(0);
+        }
     }
-};
 
-=head2 after syslog
-
-When the syslog attribute changes, propagate it to each job.
-
-=cut
-after syslog => sub {
-    my $self = shift;
-
-    if (@_) {
-        map { $_->syslog($self->syslog) } @{$self->jobs};
-    }
 };
 
 =head1 CONSTRUCTORS
@@ -151,9 +142,11 @@ sub BUILD {
 
         $self->readConfigFile($self->configfile);
 
-        # propagate the dry_run and verbose attributes to each job
+        # propagate the dry_run and verbose attributes, as well as the
+        # logger object, to each job
         map { $_->dry_run($self->dry_run) } @{$self->jobs};
         map { $_->verbose($self->verbose) } @{$self->jobs};
+        map { $_->logger($self->logger) }   @{$self->jobs};
 
         $self->debug(Dumper($self));
     }

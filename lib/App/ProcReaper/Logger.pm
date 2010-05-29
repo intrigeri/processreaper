@@ -14,6 +14,10 @@ App::ProcReaper::Daemon for full-blown real life usage examples.
 
 =cut
 
+use Moose;
+use MooseX::StrictConstructor;
+with 'App::ProcReaper::Verbosity';
+
 use feature qw/say/;
 use Sys::Syslog qw(:standard :macros);
 
@@ -30,15 +34,6 @@ my %loglevelToInt = (
 
 my @intToLogLevel = qw( nothing fatal error warn info debug );
 
-=head1 ROLE
-
-=cut
-
-use Moose::Role;
-
-requires 'verbose';
-
-
 =head1 ATTRIBUTES
 
 =cut
@@ -49,20 +44,6 @@ has 'syslog' => (
     required => 1,
     default  => 0,
 );
-
-
-=head1 CONSTRUCTORS
-
-=cut
-
-=head2 BUILD
-
-The post-construction method.
-
-=cut
-sub BUILD {
-    openlog('procreaper', 'ndelay,pid', LOG_DAEMON);
-}
 
 
 =head1 METHODS
@@ -139,7 +120,9 @@ sub logMessage {
     my $level_str = $self->intToLogLevel($level_num);
 
     if ( defined $level_str ) {
-        return syslog($level_str, "$msg");
+        Sys::Syslog::openlog('procreaper', 'ndelay,pid', LOG_DAEMON);
+        Sys::Syslog::syslog($level_str, $msg);
+        Sys::Syslog::closelog;
     }
 
     return;
