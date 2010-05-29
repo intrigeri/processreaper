@@ -1,5 +1,6 @@
 dry_run: 1
 every: 1 minute
+facility: LOG_LOCAL0
 jobs:
   - name: oldzsh
     include_cmd: ^zsh$

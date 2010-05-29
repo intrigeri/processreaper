@@ -15,7 +15,7 @@ has 'logger' => (
     isa      => 'App::ProcReaper::Logger',
     traits => [ 'NoGetopt' ],
     required => 1,
-    handles  => [ qw( syslog fatal error warn info debug ) ],
+    handles  => [ qw( syslog facility fatal error warn info debug ) ],
     default  => sub { App::ProcReaper::Logger->new() },
 );
 

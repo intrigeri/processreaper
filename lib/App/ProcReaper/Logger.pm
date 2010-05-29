@@ -45,6 +45,12 @@ has 'syslog' => (
     default  => 0,
 );
 
+has 'facility' => (
+    is       => 'rw',
+    isa      => 'Str',
+    required => 0,
+    default  => LOG_DAEMON,
+);
 
 =head1 METHODS
 
@@ -120,7 +126,7 @@ sub logMessage {
     my $level_str = $self->intToLogLevel($level_num);
 
     if ( defined $level_str ) {
-        Sys::Syslog::openlog('procreaper', 'ndelay,pid', LOG_DAEMON);
+        Sys::Syslog::openlog('procreaper', 'ndelay,pid', $self->facility);
         Sys::Syslog::syslog($level_str, $msg);
         Sys::Syslog::closelog;
     }
