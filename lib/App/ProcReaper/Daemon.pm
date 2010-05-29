@@ -34,12 +34,13 @@ use MooseX::Types::Path::Class qw( File Dir );
 
 has configfile => (
     documentation => 'Configuration file to read',
-    is => 'rw',
+    is => 'ro',
     isa => File,
     coerce => 1,
     required => 0,
     default => undef,
     predicate => 'has_configfile',
+    writer    => '_set_configfile',
 );
 
 has configdir => (
@@ -231,7 +232,7 @@ sub readConfigFile {
             $self->fatal(3, "No supported configuration file could be found in "
                              . $self->configdir );
         }
-        $self->configfile($keys[0]);
+        $self->_set_configfile($keys[0]);
     }
 
     $raw_config = $raw_cfany->[0]->{$self->configfile};
