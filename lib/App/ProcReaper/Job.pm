@@ -78,7 +78,7 @@ MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcReaper::RegexpR
 
 has 'name' => (
     documentation => 'The job name',
-    traits => [ 'NoGetopt' ],
+    traits => [ 'Getopt' ],
     isa => 'Str',
     is => 'ro',
     coerce => 0,
