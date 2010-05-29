@@ -14,10 +14,6 @@ for full-blown real life usage examples.
 =cut
 
 use MooseX::Types::DateTimeX qw(Duration);
-use MooseX::Getopt::OptionTypeMap;
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( CodeRef, '=s' );
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
 use Moose;
 with 'App::ProcReaper::HasVerbose';
@@ -39,6 +35,9 @@ subtype 'App::ProcReaper::ArrayRefOfJobs'
     => as 'ArrayRef[App::ProcReaper::Job]'
     => message { "This is not a valid list of jobs." };
 
+subtype 'App::ProcReaper::Predicate' => as 'CodeRef';
+subtype 'App::ProcReaper::RegexpRef' => as 'RegexpRef';
+
 
 =head1 TYPE CONSTRAINTS AND COERCIONS
 
@@ -54,13 +53,23 @@ coerce 'App::ProcReaper::ArrayRefOfJobs'
              ]
            };
 
-coerce 'CodeRef'
+coerce 'App::ProcReaper::Predicate'
     => from 'Str'
         => via { eval $_ };
 
-coerce 'RegexpRef'
+coerce 'App::ProcReaper::RegexpRef'
     => from 'Str'
         => via { qr/$_/ };
+
+
+=head1 Getopt type map
+
+=cut
+
+use MooseX::Getopt::OptionTypeMap;
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcReaper::Predicate', '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcReaper::RegexpRef', '=s' );
 
 
 =head1 ATTRIBUTES
@@ -93,7 +102,7 @@ has 'include_cmd' => (
     cmd_flag => 'cmd',
     cmd_aliases => [qw/ c /],
     is => 'ro',
-    isa => 'RegexpRef',
+    isa => 'App::ProcReaper::RegexpRef',
     coerce => 1,
     default => undef,
 );
@@ -102,7 +111,7 @@ has 'exclude_cmd' => (
     documentation => 'Do not kill a process if its cmdline matches this regexp',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'RegexpRef',
+    isa => 'App::ProcReaper::RegexpRef',
     coerce => 1,
     required => 1,
     default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
@@ -114,7 +123,7 @@ has 'include_uid' => (
     cmd_flag => 'uid',
     cmd_aliases => [qw/ u /],
     is => 'ro',
-    isa => 'RegexpRef',
+    isa => 'App::ProcReaper::RegexpRef',
     coerce => 1,
     default => undef,
 );
@@ -123,7 +132,7 @@ has 'exclude_uid' => (
     documentation => 'Do not kill a process if its UID matches this regexp',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'RegexpRef',
+    isa => 'App::ProcReaper::RegexpRef',
     coerce => 1,
     required => 1,
     default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
@@ -135,7 +144,7 @@ has 'include_predicate' => (
     cmd_flag => 'predicate',
     cmd_aliases => [qw/ p /],
     is => 'ro',
-    isa => 'CodeRef',
+    isa => 'App::ProcReaper::Predicate',
     coerce => 1,
     default => undef,
 );
@@ -144,7 +153,7 @@ has 'exclude_predicate' => (
     documentation => 'Do not kill a process if it satisfies this predicate',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'CodeRef',
+    isa => 'App::ProcReaper::Predicate',
     coerce => 1,
     required => 1,
     default => sub { sub { 0 } },
