@@ -137,7 +137,7 @@ has 'exclude_uid' => (
 );
 
 has 'include_predicate' => (
-    documentation => 'Do not kill a process unless it satisfies this predicate',
+    documentation => 'Do not kill a process unless it satisfies this predicate; this sub is passed a Proc::ProcessTable::Process',
     traits => [ 'Getopt' ],
     cmd_aliases => [qw/ p /],
     is => 'ro',
@@ -147,7 +147,7 @@ has 'include_predicate' => (
 );
 
 has 'exclude_predicate' => (
-    documentation => 'Do not kill a process if it satisfies this predicate',
+    documentation => 'Do not kill a process if it satisfies this predicate; this sub is passed a Proc::ProcessTable::Process',
     traits => [ 'Getopt' ],
     is => 'ro',
     isa => 'App::ProcReaper::Predicate',
