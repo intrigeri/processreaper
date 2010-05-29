@@ -230,6 +230,9 @@ sub run {
 
 =head2 isOldEnough
 
+Does a process satisfy the age selector?
+Argument is a Proc::ProcessTable::Process.
+
 =cut
 sub isOldEnough {
     my $self = shift;
@@ -250,6 +253,7 @@ sub isOldEnough {
 =head2 isIncluded
 
 Predicate: shall the passed process be included?
+Argument is a Proc::ProcessTable::Process.
 
 =cut
 sub isIncluded {
@@ -278,6 +282,7 @@ sub isIncluded {
 =head2 isExcluded
 
 Predicate: shall the passed process be excluded?
+Argument is a Proc::ProcessTable::Process.
 
 =cut
 sub isExcluded {
