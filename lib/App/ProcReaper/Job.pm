@@ -171,7 +171,7 @@ sub BUILD {
     my $self = shift;
 
     $self->hasEnoughSelectors()
-        || $self->error(
+        || $self->fatal(
             2,
             "At least one selector (age, cmd, uid, predicate) must be provided.\n\n"
                 . $self->usage

@@ -27,7 +27,7 @@ if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
         exit($daemon->exit_code);
     }
     else {
-        $daemon->error( 2, "Too many, or unknown commands were provided: "
+        $daemon->fatal( 2, "Too many, or unknown commands were provided: "
                            . join(', ', @commands)
                            . '.'
                            . "\n\n"
@@ -41,7 +41,7 @@ else {
 
     my @commands = @{$app->extra_argv};
     if (@commands > 0) {
-        $app->error( 2, "Unknown options: " . join(', ', @commands) . '.'
+        $app->fatal( 2, "Unknown options: " . join(', ', @commands) . '.'
                       . "\n\n" . $app->usage );
     }
 
