@@ -8,7 +8,7 @@ Build-Depends-Indep: libconfig-any-perl (>= 0.10), libdatetime-perl,
  libmoosex-strictconstructor-perl (>= 0.06),
  libmoosex-types-datetime-perl (>= 0.03),
  libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44),
- libtest-perl-critic-perl (>= 1.01), perl (>= 5.10.0)
+ libtest-perl-critic-perl (>= 1.01), perl (>= 5.10.0),
  libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl
 Maintainer: intrigeri <intrigeri@boum.org>
 Standards-Version: 3.8.4
