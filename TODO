@@ -3,6 +3,9 @@
 # misc
 
 - use MooseX::StrictConstructor;
+- convert ::Logger to a proper class => instead of propagating
+  attributes from ::Daemon to the ::Job's, just pass the daemon's
+  logger object to the jobs.
 
 # Debian package
 
