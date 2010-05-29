@@ -27,6 +27,7 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 =cut
 
 use Moose;
+use MooseX::StrictConstructor;
 with 'App::ProcReaper::Verbosity';
 with 'App::ProcReaper::Logger';
 with 'App::ProcReaper::DryRun';

@@ -12,6 +12,7 @@ requires (
     'Moose' => '0.54',
     'MooseX::Daemonize' => '0.10',
     'MooseX::Getopt' => '0.18',
+    'MooseX::StrictConstructor' => '0.06',
     'MooseX::Types::DateTime' => '0.03',
     'MooseX::Types::Path::Class' => '0.04',
     'Proc::ProcessTable' => '0.44',

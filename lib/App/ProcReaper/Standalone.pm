@@ -14,6 +14,7 @@ Have a look to bin/procreader for a full-blown real life usage example.
 =cut
 
 use Moose;
+use MooseX::StrictConstructor;
 extends 'App::ProcReaper::Job', 'App::ProcReaper';
 
 =head1 COPYRIGHT

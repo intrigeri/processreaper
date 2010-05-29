@@ -5,6 +5,7 @@ Build-Depends: debhelper (>= 7.2.13)
 Build-Depends-Indep: libconfig-any-perl (>= 0.10), libdatetime-perl,
  libgetopt-long-descriptive-perl (>= 0.081), libmoose-perl (>= 0.54),
  libmoosex-daemonize-perl (>= 0.10), libmoosex-getopt-perl (>= 0.18),
+ libmoosex-strictconstructor-perl (>= 0.06),
  libmoosex-types-datetime-perl (>= 0.03),
  libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44),
  libtest-perl-critic-perl (>= 1.01), perl (>= 5.10.0)
@@ -17,7 +18,8 @@ Architecture: all
 Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
  libdatetime-perl, libgetopt-long-descriptive-perl (>= 0.081),
  libmoose-perl (>= 0.54), libmoosex-daemonize-perl (>= 0.10),
- libmoosex-getopt-perl (>= 0.18), libmoosex-types-datetime-perl (>= 0.03),
+ libmoosex-getopt-perl (>= 0.18), libmoosex-strictconstructor-perl (>= 0.06),
+ libmoosex-types-datetime-perl (>= 0.03),
  libmoosex-types-path-class-perl (>= 0.04), libproc-processtable-perl (>= 0.44)
 Description: kill processes based on their age and other criteria
  FIXME

@@ -17,6 +17,7 @@ use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 
 use Moose;
+use MooseX::StrictConstructor;
 extends 'App::ProcReaper';
 with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
