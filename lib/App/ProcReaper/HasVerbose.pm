@@ -1,8 +1,8 @@
-package App::ProcReaper::Verbosity;
+package App::ProcReaper::HasVerbose;
 
 =head1 NAME
 
-App::ProcReaper::Verbosity - verbosity role for App::ProcReaper
+App::ProcReaper::HasVerbose - verbosity role for App::ProcReaper
 
 =cut
 
@@ -21,7 +21,7 @@ use Moose::Role;
 with 'MooseX::Getopt::Dashes';
 
 has 'verbose' => (
-   documentation => 'Verbosity and logging level: fatal, error, warn, info, debug, trace',
+   documentation => 'HasVerbose and logging level: fatal, error, warn, info, debug, trace',
    traits => [ 'Getopt' ],
    cmd_aliases => [qw/ v log-level /],
    is => 'rw',
@@ -40,4 +40,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no Moose;
-1; # End of App::ProcReaper::Verbosity
+1; # End of App::ProcReaper::HasVerbose

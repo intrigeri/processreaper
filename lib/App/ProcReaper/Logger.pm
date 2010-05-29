@@ -16,7 +16,7 @@ App::ProcReaper::Daemon for full-blown real life usage examples.
 
 use Moose;
 use MooseX::StrictConstructor;
-with 'App::ProcReaper::Verbosity';
+with 'App::ProcReaper::HasVerbose';
 
 use feature qw/say/;
 use Sys::Syslog qw(:standard :macros);

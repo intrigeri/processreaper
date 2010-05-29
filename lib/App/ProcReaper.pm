@@ -28,7 +28,7 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 
 use Moose;
 use MooseX::StrictConstructor;
-with 'App::ProcReaper::Verbosity';
+with 'App::ProcReaper::HasVerbose';
 with 'App::ProcReaper::HasLogger';
 with 'App::ProcReaper::DryRun';
 with 'MooseX::Getopt::Dashes';

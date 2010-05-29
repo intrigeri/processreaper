@@ -20,7 +20,7 @@ MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( RegexpRef, '=s' );
 
 use Moose;
-with 'App::ProcReaper::Verbosity';
+with 'App::ProcReaper::HasVerbose';
 with 'App::ProcReaper::HasLogger';
 with 'App::ProcReaper::DryRun';
 with 'MooseX::Getopt::Dashes';

@@ -20,7 +20,7 @@ lib/App/ProcReaper/HasLogger.pm
 lib/App/ProcReaper/Job.pm
 lib/App/ProcReaper/Logger.pm
 lib/App/ProcReaper/Standalone.pm
-lib/App/ProcReaper/Verbosity.pm
+lib/App/ProcReaper/HasVerbose.pm
 lib/MooseX/Types/LogLevel.pm
 MANIFEST
 META.yml
