@@ -46,12 +46,12 @@ Example usage:
 
     procreaper --dry-run \
       --age '32 minutes and 12 seconds' \
-      --cmd '^php$' \
+      --include-cmd '^php$' \
       --exclude-uid '^1004' 
 
     procreaper --dry-run \
       --exclude-predicate 'sub { my $proc=shift; $proc->pid eq "1717"; }' \
-      --uid '^111$'
+      --include-uid '^111$'
       --age '2 hours 30 minutes'
 
 Daemon mode

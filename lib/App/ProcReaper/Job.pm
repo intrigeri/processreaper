@@ -99,7 +99,6 @@ has 'age' => (
 has 'include_cmd' => (
     documentation => 'Do not kill a process unless its cmdline matches this regexp',
     traits => [ 'Getopt' ],
-    cmd_flag => 'cmd',
     cmd_aliases => [qw/ c /],
     is => 'ro',
     isa => 'App::ProcReaper::RegexpRef',
@@ -120,7 +119,6 @@ has 'exclude_cmd' => (
 has 'include_uid' => (
     documentation => 'Do not kill a process unless its UID matches this regexp',
     traits => [ 'Getopt' ],
-    cmd_flag => 'uid',
     cmd_aliases => [qw/ u /],
     is => 'ro',
     isa => 'App::ProcReaper::RegexpRef',
@@ -141,7 +139,6 @@ has 'exclude_uid' => (
 has 'include_predicate' => (
     documentation => 'Do not kill a process unless it satisfies this predicate',
     traits => [ 'Getopt' ],
-    cmd_flag => 'predicate',
     cmd_aliases => [qw/ p /],
     is => 'ro',
     isa => 'App::ProcReaper::Predicate',
@@ -173,7 +170,7 @@ sub BUILD {
     $self->hasEnoughSelectors()
         || $self->fatal(
             2,
-            "At least one selector (age, cmd, uid, predicate) must be provided."
+            "At least one selector (age, include_cmd, include_uid, include_predicate) must be provided."
         );
 }
 
