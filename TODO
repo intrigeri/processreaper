@@ -2,11 +2,6 @@
 
 # documentation
 
-## daemon
-
-- make it clear which options can be used on the command line, and
-  which ones must be set in the config file
-
 # Debian package
 
 # misc

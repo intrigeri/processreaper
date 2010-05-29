@@ -21,9 +21,11 @@ INSTALLATION
 ============
 
 For a Debian (Squeeze or newer) system, the dependencies are listed
-the debian/control file.
+the debian/control file. A Debian package can be built using debuild
+or similar.
 
-To install this program, run the following commands:
+To install this program on non-Debian systems, run the following
+commands:
 
 	perl Makefile.PL
 	make
@@ -72,6 +74,59 @@ The daemon configuration file must be saved to
 The --configdir and --configfile options can be used to set
 respectively a custom configuration directory or configuration file.
 
+Details
+-------
+
+The standalone and daemon modes share the following command-line options:
+
+    --usage, --help, -?, -h   Display usage information
+    --verbose, -v             Verbosity/logging level:
+                              fatal, error, warn, info, debug, trace
+    --dry-run, -t             Display what would be done, but do not act
+
+The following command-line options are specific to the daemon mode:
+
+    --configfile              Configuration file to read
+    --configdir               Directory where the configuration file can be found
+    --pidfile                 File where the daemon PID shall be written
+    -f, --foreground          Do not fork into background
+
+These settings can be set in the daemon configuration file:
+
+    every         Time to wait between each pass (must be
+                  understandable by Time::Duration::Parse)
+    jobs          List of jobs to run
+    dry_run       Like --dry-run. Can be set on a per-job basis and/or
+                  globally. When enabled globally, individual jobs'
+                  dry_run settings are ignored.
+    verbose       Logging level: fatal, error, warn, info, debug, trace
+
+Only one job can be run in standalone mode, whereas the daemon
+configuration file allows to define a list of jobs. Each job can be
+defined using the following settings:
+
+    --name                    The job name
+    -age, -a                  Kill processes older than age
+                              (must be understandable by
+                              Time::Duration::Parse)
+    --include-cmd, -c         Do not kill a process unless its cmdline
+                              matches this regexp
+    --exclude-cmd             Do not kill a process if its cmdline
+                              matches this regexp
+    --include-uid, -u         Do not kill a process unless its UID
+                              matches this regexp
+    --exclude-uid             Do not kill a process if its UID matches
+                              this regexp
+    --include-predicate, -p   Do not kill a process unless it
+                              satisfies this predicate; this sub is
+                              passed a Proc::ProcessTable::Process 
+    --exclude-predicate       Do not kill a process if it satisfies
+                              this predicate; this sub is passed
+                              a Proc::ProcessTable::Process
+
+The corresponding settings in the daemon's configuration file are
+called: name, age, include_cmd, exclude_cmd, include_uid, exclude_uid,
+include_predicate, exclude_predicate.
 
 LICENSE AND COPYRIGHT
 =====================
