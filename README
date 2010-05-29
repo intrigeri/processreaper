@@ -104,8 +104,10 @@ These settings can be set in the daemon configuration file:
     verbose       Logging level: fatal, error, warn, info, debug, trace
 
 Only one job can be run in standalone mode, whereas the daemon
-configuration file allows to define a list of jobs. Each job can be
-defined using the following settings:
+configuration file allows to define a list of jobs.
+
+In standalone mode, the job to run can be defined using the following
+settings:
 
     --name                    The job name
     -age, -a                  Kill processes older than age
