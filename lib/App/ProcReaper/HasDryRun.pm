@@ -22,7 +22,7 @@ has 'dry_run' => (
     cmd_aliases => [qw/ t /],
     is => 'rw',
     isa => 'Bool',
-    default => 1,
+    default => 0,
     required => 1,
 );
 
