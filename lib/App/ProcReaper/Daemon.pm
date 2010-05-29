@@ -152,9 +152,6 @@ sub BUILD {
     }
 }
 
-=head1 METHOD MODIFIERS
-
-=cut
 
 =head1 METHODS
 
