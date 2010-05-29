@@ -116,6 +116,11 @@ has '+basedir' => (
     traits        => [qw/NoConfigFile/],
 );
 
+# force these inherited attributes, that have the NoConfigFile trait
+# applied, to appear in $self->meta->get_attribute,
+# so that a clear error message is displayed when setting these in
+# the config file.
+has '+logger' => ();
 
 =head1 METHOD MODIFIERS
 
