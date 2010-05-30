@@ -83,7 +83,7 @@ has 'name' => (
     is => 'ro',
     coerce => 0,
     required => 1,
-    default => 'Default job',
+    default => 'Default',
 );
 
 has 'age' => (
