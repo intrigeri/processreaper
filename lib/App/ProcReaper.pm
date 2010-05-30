@@ -9,8 +9,6 @@ and App::ProcReaper::Daemon to build real applications.
 
 =head1 VERSION
 
-Version 0.2
-
 =cut
 
 our $VERSION = '0.2';
