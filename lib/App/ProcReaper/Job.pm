@@ -289,12 +289,19 @@ sub isExcluded {
     my $self = shift;
     my $proc = shift;
 
-    my $cmd_re = $self->exclude_cmd;
-    my $uid_re = $self->exclude_uid;
+    if (defined $self->exclude_predicate) {
+        return 1 if $self->exclude_predicate->($proc);
+    }
+    if (defined $self->exclude_cmd) {
+        my $cmd_re = $self->exclude_cmd;
+        return 1 if $proc->cmndline =~ m/$cmd_re/;
+    }
+    if (defined $self->exclude_uid) {
+        my $uid_re = $self->exclude_uid;
+        return 1 if $proc->uid =~ m/$uid_re/;
+    }
 
-    $self->exclude_predicate->($proc)
-        || $proc->cmndline =~ m/$cmd_re/
-        || $proc->uid =~ m/$uid_re/;
+    return 0;
 }
 
 =head2 killProcesses
