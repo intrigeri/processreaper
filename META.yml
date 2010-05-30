@@ -31,6 +31,7 @@ requires:
   MooseX::Types::DateTime: 0.03
   MooseX::Types::Path::Class: 0.04
   Proc::ProcessTable: 0.44
+  version: 0.77
 resources:
   license: http://www.gnu.org/licenses/gpl.html
   repository: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git

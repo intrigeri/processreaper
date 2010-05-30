@@ -11,7 +11,7 @@ and App::ProcReaper::Daemon to build real applications.
 
 =cut
 
-our $VERSION = '0.2';
+use version; our $VERSION = qv('0.2');
 
 
 =head1 SYNOPSIS

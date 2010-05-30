@@ -16,6 +16,7 @@ requires (
     'MooseX::Types::DateTime' => '0.03',
     'MooseX::Types::Path::Class' => '0.04',
     'Proc::ProcessTable' => '0.44',
+    'version' => '0.77',
 );
 
 build_requires (
