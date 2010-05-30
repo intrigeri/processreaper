@@ -272,7 +272,7 @@ sub isIncluded {
     }
     if (defined $self->include_uid) {
         my $uid_re = $self->include_uid;
-        $proc->cmndline =~ m/$uid_re/ || return 0;
+        $proc->uid =~ m/$uid_re/ || return 0;
     }
 
     # NB: BUILD checked that at least of on theses selectors was defined
