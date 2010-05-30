@@ -13,12 +13,12 @@ usage example.
 
 =cut
 
-use MooseX::Types::LogLevel  qw(LogLevel);
-use MooseX::Getopt::OptionTypeMap;
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( LogLevel, '=s' );
-
 use Moose::Role;
 with 'MooseX::Getopt::Dashes';
+
+use MooseX::Types::LogLevel  qw(LogLevel);
+use MooseX::Getopt::OptionTypeMap;
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'LogLevel', '=s' );
 
 has 'verbose' => (
    documentation => 'Verbosity: fatal, error, warn, info, debug, trace',

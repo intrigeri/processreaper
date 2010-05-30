@@ -1,3 +1,2 @@
 # We really have to eval the strings passed as --{include,exclude}-predicate by the user
 [-BuiltinFunctions::ProhibitStringyEval]
-[-TestingAndDebugging::RequireUseStrict]

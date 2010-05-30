@@ -13,6 +13,8 @@ Have a look to App::ProcReaper::Daemon for an usage example.
 
 =cut
 
+use Moose;
+
 =head1 SUBROUTINES
 
 =cut

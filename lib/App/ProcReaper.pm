@@ -11,6 +11,7 @@ and App::ProcReaper::Daemon to build real applications.
 
 =cut
 
+use Moose;
 use version; our $VERSION = qv('0.2');
 
 
@@ -24,7 +25,6 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 
 =cut
 
-use Moose;
 use MooseX::StrictConstructor;
 with 'App::ProcReaper::HasVerbose';
 with 'App::ProcReaper::HasLogger';

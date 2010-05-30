@@ -12,12 +12,13 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 
 =cut
 
+use Moose;
+use MooseX::StrictConstructor;
+
 use MooseX::Types::DateTimeX qw(Duration);
 use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 
-use Moose;
-use MooseX::StrictConstructor;
 extends 'App::ProcReaper';
 with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
