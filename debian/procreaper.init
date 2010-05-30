@@ -33,7 +33,6 @@ SCRIPTNAME=/etc/init.d/$NAME
 [ -r /etc/default/$NAME ] && . /etc/default/$NAME
 
 # Make use of settings found in the configuration variable file
-[ "${START_PROCREAPER_DAEMON}" = yes ] || exit 0
 DAEMON_ARGS="${DAEMON_ARGS} ${PROCREAPER_OPTS}"
 
 # Load the VERBOSE setting and other rcS variables
@@ -49,12 +48,17 @@ DAEMON_ARGS="${DAEMON_ARGS} ${PROCREAPER_OPTS}"
 #
 do_start()
 {
-	# Return
-	#   0 if daemon has been started or was already running
-	#   2 if daemon could not be started
-	start-stop-daemon --start --quiet --pidfile $PIDFILE --exec $DAEMON -- \
-		start $DAEMON_ARGS \
-		|| return 2
+	if [ "${START_PROCREAPER_DAEMON}" = yes ]; then
+		# Return
+		#   0 if daemon has been started or was already running
+		#   2 if daemon could not be started
+		start-stop-daemon --start --quiet --pidfile $PIDFILE --exec $DAEMON -- \
+			start $DAEMON_ARGS \
+			|| return 2
+	else
+		log_warning_msg " Daemon disabled, edit /etc/default/procreaper."
+		exit 0
+	fi
 }
 
 #
