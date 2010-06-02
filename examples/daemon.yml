@@ -1,13 +1,3 @@
 dry_run: 1
 every: 1 minute
 facility: LOG_LOCAL0
-jobs:
-  - name: old zsh but root ones
-    age: 30 days
-    include_cmd: ^zsh$
-    exclude_uid: ^0$
-    dry_run: 0
-  - name: zsh but not pid=2000
-    include_cmd: ^zsh$
-    dry_run: 1
-    exclude_predicate: sub { my $proc = shift; return 1 if $proc->pid eq '2000'; return 0; }

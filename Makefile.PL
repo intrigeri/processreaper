@@ -8,6 +8,7 @@ license  'GPL-3+';
 requires (
     'Config::Any' => '0.10',
     'DateTime' => '0',
+    'File::Find::Rule' => '0.32',
     'Getopt::Long::Descriptive' => '0.081',
     'Moose' => '0.54',
     'MooseX::Daemonize' => '0.10',

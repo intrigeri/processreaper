@@ -1,0 +1,5 @@
+name: old zsh but root ones
+age: 30 days
+include_cmd: ^zsh$
+exclude_uid: ^0$
+dry_run: 0

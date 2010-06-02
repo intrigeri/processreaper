@@ -13,7 +13,7 @@ that acts on a regular basis.
 For greater ease of use:
 
   * The daemon configuration can be written in any format supported
-    by Config::Any: YAML, XML, Apache-style and more!
+    by Config::Any: YAML, XML, Config::Simple, Apache-style and more!
   * Durations can be expressed in natural language: they are parsed
     using Time::Duration::Parse.
 
@@ -64,15 +64,27 @@ command:
 
     procreaper start --usage
 
-The daemon configuration file configuration file must be created
-before running it, using any format supported by Config::Any.
+A daemon configuration file and at least one job configuration file
+must be created before running the daemon. These files can be written
+using any format supported by Config::Any. One can run the following
+command to learn which formats are supported:
 
-See the example configuration files in examples/ for hints.
+    procreaper start -v debug
 
 The daemon configuration file must be saved to
-/etc/procreaper/daemon.EXTENSION, e.g. /etc/procreaper/daemon.yml.
-The --configdir and --configfile options can be used to set
-respectively a custom configuration directory or configuration file.
+`/etc/procreaper/daemon.EXTENSION`, e.g. `/etc/procreaper/daemon.yml`.
+
+Jobs configuration files live in
+`/etc/procreaper/jobs.d/JOB.EXTENSION`, e.g.
+`/etc/procreaper/jobs.d/my_job.conf`.
+
+The --configdir  option can be used to set respectively a custom
+directory that will be searched for a daemon configuration file,
+instead of the default configuration directory (`/etc/procreaper`).
+
+One can learn how to write such configuration files by having a look
+to the example configuration files in `examples/` and/or by reading
+the rest of this documentation.
 
 Details
 -------
@@ -86,7 +98,6 @@ The standalone and daemon modes share the following command-line options:
 
 The following command-line options are specific to the daemon mode:
 
-    --configfile              Configuration file to read
     --configdir               Directory where the configuration file can be found
     -f, --foreground          Do not fork into background
     --pidfile                 File where the daemon PID shall be written

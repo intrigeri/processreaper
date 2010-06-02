@@ -26,6 +26,7 @@ with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Job;
 use Config::Any ();
 use Data::Dumper;
+use File::Find::Rule;
 use MooseX::Types::Path::Class qw( File Dir );
 
 
@@ -35,6 +36,7 @@ use MooseX::Types::Path::Class qw( File Dir );
 
 has configfile => (
     documentation => 'Configuration file to read',
+    traits => [ 'NoGetopt', 'NoConfigFile' ],
     is => 'ro',
     isa => File,
     coerce => 1,
@@ -65,12 +67,15 @@ has 'every' => (
 
 has 'jobs' => (
     documentation => "The list of App::ProcReaper::Job's to run",
-    traits => [ 'NoGetopt' ],
+    traits => [ 'Array', 'NoGetopt', 'NoConfigFile' ],
     isa => 'App::ProcReaper::ArrayRefOfJobs',
     is => 'rw',
     coerce => 1,
     required => 1,
     default => sub { [] },
+    handles => {
+        add_job => 'push',
+    },
 );
 
 has 'command' => (
@@ -177,7 +182,10 @@ sub BUILD {
 
     if ( $self->command =~ /^(start|restart)$/ ) {
 
-        $self->readConfigFile();
+        $self->debug("Configuration files extensions supported by Config::Any are: "
+                         . join(', ', Config::Any->extensions()) . ".");
+        $self->readDaemonConfig();
+        $self->readJobsConfig();
 
         # propagate the dry_run attribute, when true, to each job
         if ($self->dry_run) {
@@ -208,45 +216,38 @@ sub runJobs {
     map { $_->run() } @{$self->jobs};
 }
 
-=head2 readConfigFile
+=head2 readDaemonConfig
 
-Read configuration from file, and apply it to the object.
+Read and apply to the daemon object the configuration found in the
+configuration file.
 
-If the configfile attribute is set, read configuration from that file.
-Else, try to find a configuration file written in a supported format,
-called daemon.EXT, lying in $self->configdir.
+This method tries to find a configuration file written in a supported
+format, called daemon.EXT, lying in $self->configdir.
 
 =cut
-sub readConfigFile {
+sub readDaemonConfig {
     my $self = shift;
 
-    my $raw_cfany;
-    my $raw_config;
+    my $raw_cfany = Config::Any->load_stems({
+        use_ext => 1,
+        stems => [ File::Spec->catfile($self->configdir, 'daemon') ],
+    } );
 
-    if ($self->has_configfile) {
-        $raw_cfany = Config::Any->load_files({
-            use_ext => 1,
-            files => [ $self->configfile ],
-        } );
-        unless ( $raw_cfany->[0] && exists $raw_cfany->[0]->{$self->configfile} ) {
-            $self->fatal(3, "Specified configfile ($self->configfile) does not exist, "
-                             . "is empty, or is not readable.");
-        }
+    if (@{$raw_cfany} > 1) {
+        $self->fatal(3, "More than one daemon configuration file was found in the "
+                         . "configuration directory (" . $self->configdir . ").");
     }
-    else {
-        $raw_cfany = Config::Any->load_stems({
-            use_ext => 1,
-            stems => [ File::Spec->catfile($self->configdir, 'daemon') ],
-        } );
-        my @keys = keys %{$raw_cfany->[0]};
-        unless ( $raw_cfany->[0] && @keys > 0 && exists $keys[0] ) {
-            $self->fatal(3, "No supported configuration file could be found in "
-                             . $self->configdir );
-        }
-        $self->_set_configfile($keys[0]);
+    if (@{$raw_cfany} < 1) {
+        $self->fatal(3, "No supported configuration file could be found in the "
+                         . "configuration directory (" . $self->configdir . ").");
     }
 
-    $raw_config = $raw_cfany->[0]->{$self->configfile};
+    my @keys = keys %{$raw_cfany->[0]};
+    $self->_set_configfile($keys[0]);
+
+    $self->debug("Using the found daemon configuration file: " . $self->configfile);
+
+    my $raw_config = $raw_cfany->[0]->{$self->configfile};
 
     die "The configuration file must represent a hash structure"
         unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
@@ -270,6 +271,89 @@ sub readConfigFile {
             $self->fatal(5, "Invalid parameter ($_) in configuration file.");
         }
     } keys %{$raw_config};
+
+    return;
+}
+
+=head2 newJobFromConfig
+
+Create, and return, a job object from the passed Config::Any
+file->config item.
+
+=cut
+sub newJobFromConfig {
+    my $self = shift;
+    my $cfg  = shift; # hashref
+
+    my @cfg_files = keys %{$cfg}; # there's only one, but still...
+    my $cfg_file =  $cfg_files[0];
+    $self->debug("Building job object from configuration file: $cfg_file.");
+
+    # FIXME: this should really live as a builder in ::Job, but no
+    # proper $self->logger is usable in ::Job before the class has been
+    # instanciated; a textual error could be returned, and displayed using
+    # the caller's logger.
+    my %cfg_settings = %{$cfg->{$cfg_file}};
+    map {
+        if (App::ProcReaper::Job->can($_)) {
+            my $attr = App::ProcReaper::Job->meta->get_attribute($_);
+            if (defined $attr
+                    && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
+            }
+        }
+        else {
+            $self->fatal(5, "An invalid parameter ($_) was found in '$cfg_file'.");
+        }
+    } keys %cfg_settings;
+    my $job = App::ProcReaper::Job->new(%cfg_settings)
+        or $self->fatal("Could not create job object from file '$cfg_file'");
+
+    return $job;
+}
+
+=head2 readJobsConfig
+
+Find and load jobs configuration from $self->configdir/jobs.d/,
+create and add jobs objects to $self->jobs.
+
+=cut
+sub readJobsConfig {
+    my $self = shift;
+
+    my $jobs_dir = File::Spec->catdir( $self->configdir, 'jobs.d' );
+    my @exclude_globs = qw/.* *.disabled *.dpkg-old *.dpkg-dist *.dpkg-new *..dpkg-tmp/;
+    my @include_globs = map "*.$_", Config::Any->extensions();
+
+    if (! -d $jobs_dir) {
+        $self->fatal(3, "The jobs directory ($jobs_dir) does not exist.");
+    }
+
+    # find jobs configuration files
+    my $rule =  File::Find::Rule->new;
+    my @job_files = $rule->file()
+        ->name( @include_globs )
+            ->not( $rule->new->name( @exclude_globs ) )
+                ->maxdepth(1)
+                    ->in($jobs_dir);
+    if (! @job_files) {
+        $self->fatal(3, "No job configuration file could be found in the "
+                         . "jobs directory ($jobs_dir).");
+    }
+    $self->debug("Using found jobs files: " . join(', ', @job_files));
+
+    # load jobs configuration files
+    my $raw_cfany = Config::Any->load_files({
+        use_ext => 1,
+        files => \@job_files,
+    });
+    if (@{$raw_cfany} < 1) {
+        $self->fatal(3, "No supported job configuration file could be found in the "
+                         . "jobs directory ($jobs_dir)");
+    }
+
+    # create and add jobs objects
+    map { $self->add_job($self->newJobFromConfig($_)) } @{$raw_cfany};
 
     return;
 }
