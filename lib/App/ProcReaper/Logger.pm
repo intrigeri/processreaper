@@ -144,7 +144,7 @@ sub fatal   {
     my $self = shift;
     my $code = shift;
 
-    $self->displayMessage(level => 1, msg => @_);
+    $self->displayMessage(level => 1, msg => "@_");
     exit($code);
 }
 
@@ -153,28 +153,28 @@ sub fatal   {
 Display message if verbose >= 2.
 
 =cut
-sub error   { my $self = shift; $self->displayMessage(level => 2, msg => @_); }
+sub error   { my $self = shift; $self->displayMessage(level => 2, msg => "@_"); }
 
 =head2 warn
 
 Display message if verbose >= 3.
 
 =cut
-sub warn    { my $self = shift; $self->displayMessage(level => 3, msg => @_); }
+sub warn    { my $self = shift; $self->displayMessage(level => 3, msg => "@_"); }
 
 =head2 info
 
 Display message if verbose >= 4.
 
 =cut
-sub info    { my $self = shift; $self->displayMessage(level => 4, msg => @_); }
+sub info    { my $self = shift; $self->displayMessage(level => 4, msg => "@_"); }
 
 =head2 debug
 
 Display message if verbose >= 5.
 
 =cut
-sub debug   { my $self = shift; $self->displayMessage(level => 5, msg => @_); }
+sub debug   { my $self = shift; $self->displayMessage(level => 5, msg => "@_"); }
 
 
 =head1 COPYRIGHT
