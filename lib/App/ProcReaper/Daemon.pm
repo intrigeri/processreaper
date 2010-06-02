@@ -255,19 +255,18 @@ sub readDaemonConfig {
         unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
 
     map {
-        # FIXME: check the attribute to make sure it is rw, so that error
-        # messages on unknown / RO attributes are more clear.
-        # How? Moose::Meta::Attribute has no is_rw, is_ro or similar method :/
         if (App::ProcReaper::Daemon->can($_)) {
             my $attr = $self->meta->get_attribute($_);
-            if (defined $attr
-                    && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
-                $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+            if (defined $attr) {
+                if (! defined $attr->get_write_method) {
+                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+                }
+                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+                }
             }
-            else {
-                $self->$_($raw_config->{$_})
-                    or $self->fatal(4, "Could not set parameter: $_.");
-            }
+            $self->$_($raw_config->{$_})
+                or $self->fatal(4, "Could not set parameter: $_.");
         }
         else {
             $self->fatal(5, "Invalid parameter ($_) in configuration file.");
