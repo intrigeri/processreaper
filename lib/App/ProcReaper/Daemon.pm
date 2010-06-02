@@ -265,6 +265,12 @@ sub readDaemonConfig {
                     $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
                 }
             }
+            # Delegated methods are not attributes, but can still be used as
+            # write methods.
+            # else {
+            #     $self->debug("FIXME: App::ProcReaper::Daemon->can($_), "
+            #                      . "but $_ is not known as an attribute.");
+            # }
             $self->$_($raw_config->{$_})
                 or $self->fatal(4, "Could not set parameter: $_.");
         }
