@@ -2,6 +2,8 @@
 bin/procreaper
 Changes
 examples/daemon.yml
+examples/jobs.d/old_zsh_but_root_ones.yml
+examples/jobs.d/zsh_but_not_pid2000.yml
 inc/Module/AutoInstall.pm
 inc/Module/Install.pm
 inc/Module/Install/AutoInstall.pm
