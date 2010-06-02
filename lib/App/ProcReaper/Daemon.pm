@@ -207,6 +207,8 @@ sub BUILD {
 
 =head2 runJobs
 
+FIXME
+
 =cut
 sub runJobs {
     my $self = shift;
