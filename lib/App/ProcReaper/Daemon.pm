@@ -186,7 +186,8 @@ sub BUILD {
 
         $self->debug("Configuration files extensions supported by Config::Any are: "
                          . join(', ', Config::Any->extensions()) . ".");
-        $self->readDaemonConfig();
+        ;
+        $self->applyDaemonConfig($self->readDaemonConfig());
         $self->readJobsConfig();
 
         # propagate the dry_run attribute, when true, to each job
@@ -249,10 +250,47 @@ sub runJobs {
     map { $_->run() } @{$self->jobs};
 }
 
+=head2 applyDaemonConfig
+
+Apply to the daemon object the configuration passed as a hash.
+
+=cut
+sub applyDaemonConfig {
+    my $self = shift;
+    my %config = @_;
+
+    map {
+        if (App::ProcReaper::Daemon->can($_)) {
+            my $attr = $self->meta->get_attribute($_);
+            if (defined $attr) {
+                if (! defined $attr->get_write_method) {
+                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+                }
+                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
+                }
+            }
+            # Delegated methods are not attributes, but can still be used as
+            # write methods.
+            # else {
+            #     $self->debug("FIXME: App::ProcReaper::Daemon->can($_), "
+            #                      . "but $_ is not known as an attribute.");
+            # }
+            $self->$_($config{$_})
+                or $self->fatal(4, "Could not set parameter: $_.");
+        }
+        else {
+            $self->fatal(5, "Invalid parameter ($_) in configuration file.");
+        }
+    } keys %config;
+
+    return;
+}
+
 =head2 readDaemonConfig
 
-Read and apply to the daemon object the configuration found in the
-configuration file.
+Find a daemon configuration file, read it, and return the
+configuration as a hash.
 
 This method tries to find a configuration file written in a supported
 format, called daemon.EXT, lying in $self->configdir.
@@ -281,36 +319,10 @@ sub readDaemonConfig {
     $self->debug("Using the found daemon configuration file: " . $self->configfile);
 
     my $raw_config = $raw_cfany->[0]->{$self->configfile};
-
-    die "The configuration file must represent a hash structure"
+    $self->fatal(7, "The configuration file must represent a hash structure")
         unless $raw_config && ref $raw_config && ref $raw_config eq 'HASH';
 
-    map {
-        if (App::ProcReaper::Daemon->can($_)) {
-            my $attr = $self->meta->get_attribute($_);
-            if (defined $attr) {
-                if (! defined $attr->get_write_method) {
-                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
-                }
-                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
-                    $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
-                }
-            }
-            # Delegated methods are not attributes, but can still be used as
-            # write methods.
-            # else {
-            #     $self->debug("FIXME: App::ProcReaper::Daemon->can($_), "
-            #                      . "but $_ is not known as an attribute.");
-            # }
-            $self->$_($raw_config->{$_})
-                or $self->fatal(4, "Could not set parameter: $_.");
-        }
-        else {
-            $self->fatal(5, "Invalid parameter ($_) in configuration file.");
-        }
-    } keys %{$raw_config};
-
-    return;
+    return %{$raw_config};
 }
 
 =head2 readJobsConfig
