@@ -97,4 +97,5 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no Moose;
+__PACKAGE__->meta->make_immutable(inline_constructor => 0);
 1; # End of App::ProcReaper
