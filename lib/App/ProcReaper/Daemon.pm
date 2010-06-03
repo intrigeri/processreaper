@@ -304,9 +304,13 @@ sub newJobFromConfig {
     map {
         if (App::ProcReaper::Job->can($_)) {
             my $attr = App::ProcReaper::Job->meta->get_attribute($_);
-            if (defined $attr
-                    && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
-                $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
+            if (defined $attr) {
+                if (! defined $attr->get_write_method) {
+                    $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
+                }
+                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                    $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
+                }
             }
         }
         else {
