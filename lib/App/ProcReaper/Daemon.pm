@@ -312,30 +312,6 @@ sub readDaemonConfig {
     return;
 }
 
-=head2 newJobFromConfig
-
-Create, and return, a job object from the passed Config::Any
-file->config item.
-
-=cut
-sub newJobFromConfig {
-    my $self = shift;
-    my $cfg  = shift; # hashref
-
-    my @cfg_files = keys %{$cfg}; # there's only one, but still...
-    my $cfg_file =  $cfg_files[0];
-    $self->debug("Building job object from configuration file: $cfg_file.");
-
-    my %cfg_settings = %{$cfg->{$cfg_file}};
-    $cfg_settings{from_config_file} = $cfg_file;
-    my $job = eval { App::ProcReaper::Job->new(%cfg_settings) };
-    if ($EVAL_ERROR) {
-        $self->fatal(8, "Could not create job object from file '$cfg_file'.\n"
-                         . "Reason: $EVAL_ERROR");
-    }
-    return $job;
-}
-
 =head2 readJobsConfig
 
 Find and load jobs configuration from $self->configdir/jobs.d/,
@@ -368,7 +344,13 @@ sub readJobsConfig {
     }
 
     # create and add jobs objects
-    map { $self->add_job($self->newJobFromConfig($_)) } @{$raw_cfany};
+    map {
+        my $job = eval { App::ProcReaper::Job->newFromConfig($_); };
+        if ($EVAL_ERROR) {
+            $self->fatal(8, "Could not create job object:\n$EVAL_ERROR");
+        }
+        $self->add_job($job);
+    } @{$raw_cfany};
 
     return;
 }

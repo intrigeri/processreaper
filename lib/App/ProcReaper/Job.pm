@@ -218,6 +218,21 @@ sub BUILD {
         );
 }
 
+=head2 newFromConfig
+
+=cut
+sub newFromConfig {
+    my $class = shift;
+    my $cfg   = shift; # hashref
+
+    my @cfg_files = keys %{$cfg}; # there's only one, but still...
+    my $cfg_file =  $cfg_files[0];
+    my %cfg_settings = %{$cfg->{$cfg_file}};
+    $cfg_settings{from_config_file} = $cfg_file;
+
+    return App::ProcReaper::Job->new(%cfg_settings);
+}
+
 =head2 hasEnoughSelectors
 
 Require at least one of the age or include_* selectors.
