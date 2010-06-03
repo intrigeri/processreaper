@@ -1,5 +1,11 @@
 Revision history for App-ProcReaper
 
+0.3     20100603
+        * Jobs configuration now live in /etc/procreaper/jobs.d/, with
+          one file per job.
+        * Much refactoring and robustness improvements.
+        * Various bugfixes.
+
 0.2     20100530
         * Added daemon mode: multiple jobs can be defined in the
           configuration file, syslog support, initscript.
