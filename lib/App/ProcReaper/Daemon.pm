@@ -26,6 +26,7 @@ with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Job;
 use Config::Any ();
 use Data::Dumper;
+use English qw( -no_match_vars );
 use File::Find::Rule;
 use MooseX::Types::Path::Class qw( File Dir );
 
@@ -296,30 +297,13 @@ sub newJobFromConfig {
     my $cfg_file =  $cfg_files[0];
     $self->debug("Building job object from configuration file: $cfg_file.");
 
-    # FIXME: this should really live as a builder in ::Job, but no
-    # proper $self->logger is usable in ::Job before the class has been
-    # instanciated; a textual error could be returned, and displayed using
-    # the caller's logger.
     my %cfg_settings = %{$cfg->{$cfg_file}};
-    map {
-        if (App::ProcReaper::Job->can($_)) {
-            my $attr = App::ProcReaper::Job->meta->get_attribute($_);
-            if (defined $attr) {
-                if (! defined $attr->get_write_method) {
-                    $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
-                }
-                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
-                    $self->fatal(8, "The forbidden '$_' setting was found in '$cfg_file'.");
-                }
-            }
-        }
-        else {
-            $self->fatal(5, "An invalid parameter ($_) was found in '$cfg_file'.");
-        }
-    } keys %cfg_settings;
-    my $job = App::ProcReaper::Job->new(%cfg_settings)
-        or $self->fatal("Could not create job object from file '$cfg_file'");
-
+    $cfg_settings{from_config_file} = $cfg_file;
+    my $job = eval { App::ProcReaper::Job->new(%cfg_settings) };
+    if ($EVAL_ERROR) {
+        $self->fatal(8, "Could not create job object from file '$cfg_file'.\n"
+                         . "Reason: $EVAL_ERROR");
+    }
     return $job;
 }
 
