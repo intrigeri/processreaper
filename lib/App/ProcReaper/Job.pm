@@ -220,6 +220,9 @@ sub BUILD {
 
 =head2 newFromConfig
 
+Create, and return, a App::ProcReaper::Job object from the passed
+Config::Any file->config item.
+
 =cut
 sub newFromConfig {
     my $class = shift;
