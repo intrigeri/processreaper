@@ -186,9 +186,9 @@ sub BUILD {
 
         $self->debug("Configuration files extensions supported by Config::Any are: "
                          . join(', ', Config::Any->extensions()) . ".");
-        ;
-        $self->applyDaemonConfig($self->readDaemonConfig());
-        $self->readJobsConfig();
+
+        $self->applyDaemonConfig( $self->readDaemonConfig() );
+        $self->applyJobsConfig(   $self->readJobsConfig()   );
 
         # propagate the dry_run attribute, when true, to each job
         if ($self->dry_run) {
@@ -325,10 +325,20 @@ sub readDaemonConfig {
     return %{$raw_config};
 }
 
+=head2 applyJobsConfig
+
+Add the passed list of jobs objects to $self->jobs.
+
+=cut
+sub applyJobsConfig {
+    my $self = shift;
+
+    map { $self->add_job($_) } @_;
+}
+
 =head2 readJobsConfig
 
-Find and load jobs configuration from $self->configdir/jobs.d/,
-create and add jobs objects to $self->jobs.
+Find and load jobs configuration from $self->configdir/jobs.d/.
 
 =cut
 sub readJobsConfig {
@@ -341,7 +351,7 @@ sub readJobsConfig {
         $self->fatal(3, "$EVAL_ERROR");
     }
     if (! @job_files) {
-        $self->fatal(3, "No job configuration file could be found in the "
+        $self->fatal(3, "No supported job configuration file could be found in the "
                          . "jobs directory ($jobs_dir).");
     }
     $self->debug("Using found jobs files: " . join(', ', @job_files));
@@ -356,16 +366,14 @@ sub readJobsConfig {
                          . "jobs directory ($jobs_dir)");
     }
 
-    # create and add jobs objects
-    map {
+    # create and return jobs objects
+    return map {
         my $job = eval { App::ProcReaper::Job->newFromConfig($_); };
         if ($EVAL_ERROR) {
             $self->fatal(8, "Could not create job object:\n$EVAL_ERROR");
         }
-        $self->add_job($job);
+        return $job;
     } @{$raw_cfany};
-
-    return;
 }
 
 =head1 COPYRIGHT
