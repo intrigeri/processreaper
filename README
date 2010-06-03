@@ -77,6 +77,8 @@ The daemon configuration file must be saved to
 Jobs configuration files live in
 `/etc/procreaper/jobs.d/JOB.EXTENSION`, e.g.
 `/etc/procreaper/jobs.d/my_job.conf`.
+Job configuration files matching the following globs are ignored:
+    .* *.disabled *.dpkg-old *.dpkg-dist *.dpkg-new *..dpkg-tmp
 
 The --configdir  option can be used to set respectively a custom
 directory that will be searched for a daemon configuration file,
