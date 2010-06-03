@@ -299,6 +299,10 @@ format, called daemon.EXT, lying in $self->configdir.
 sub findAndReadDaemonConfig {
     my $self = shift;
 
+    if (! -d $self->configdir) {
+        croak "The configuration directory (" . $self->configdir . ") does not exist.";
+    }
+
     my $raw_cfany = Config::Any->load_stems({
         use_ext => 1,
         stems => [ File::Spec->catfile($self->configdir, 'daemon') ],
