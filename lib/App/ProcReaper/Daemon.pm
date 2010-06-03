@@ -187,8 +187,8 @@ sub BUILD {
         $self->debug("Configuration files extensions supported by Config::Any are: "
                          . join(', ', Config::Any->extensions()) . ".");
 
-        $self->applyDaemonConfig( $self->readDaemonConfig() );
-        $self->applyJobsConfig(   $self->readJobsConfig()   );
+        $self->applyDaemonConfig( $self->findAndReadDaemonConfig() );
+        $self->applyJobsConfig(   $self->findAndReadJobsConfig()   );
 
         # propagate the dry_run attribute, when true, to each job
         if ($self->dry_run) {
@@ -287,7 +287,7 @@ sub applyDaemonConfig {
     return;
 }
 
-=head2 readDaemonConfig
+=head2 findAndReadDaemonConfig
 
 Find a daemon configuration file, read it, and return the
 configuration as a hash.
@@ -296,7 +296,7 @@ This method tries to find a configuration file written in a supported
 format, called daemon.EXT, lying in $self->configdir.
 
 =cut
-sub readDaemonConfig {
+sub findAndReadDaemonConfig {
     my $self = shift;
 
     my $raw_cfany = Config::Any->load_stems({
@@ -336,12 +336,12 @@ sub applyJobsConfig {
     map { $self->add_job($_) } @_;
 }
 
-=head2 readJobsConfig
+=head2 findAndReadJobsConfig
 
 Find and load jobs configuration from $self->configdir/jobs.d/.
 
 =cut
-sub readJobsConfig {
+sub findAndReadJobsConfig {
     my $self = shift;
 
     my $jobs_dir = File::Spec->catdir( $self->configdir, 'jobs.d' );
