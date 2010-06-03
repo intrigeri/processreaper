@@ -24,6 +24,7 @@ with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
 use App::ProcReaper::Job;
+use Carp;
 use Config::Any ();
 use Data::Dumper;
 use English qw( -no_match_vars );
@@ -202,6 +203,34 @@ sub BUILD {
 }
 
 
+=head1 FUNCTIONS
+
+=cut
+
+=head2 jobConfigFiles
+
+Return the list of jobs configuration files found in the directory
+passed as an argument.
+
+=cut
+sub jobConfigFiles {
+    my $jobs_dir = shift;
+
+    if (! -d $jobs_dir) {
+        croak "The jobs directory ($jobs_dir) does not exist.";
+    }
+
+    my @exclude_globs = qw/.* *.disabled *.dpkg-old *.dpkg-dist *.dpkg-new *..dpkg-tmp/;
+    my @include_globs = map "*.$_", Config::Any->extensions();
+
+    my $rule =  File::Find::Rule->new;
+    return $rule->file()
+        ->name( @include_globs )
+        ->not( $rule->new->name( @exclude_globs ) )
+        ->maxdepth(1)
+        ->in($jobs_dir);
+}
+
 =head1 METHODS
 
 =cut
@@ -317,20 +346,11 @@ sub readJobsConfig {
     my $self = shift;
 
     my $jobs_dir = File::Spec->catdir( $self->configdir, 'jobs.d' );
-    my @exclude_globs = qw/.* *.disabled *.dpkg-old *.dpkg-dist *.dpkg-new *..dpkg-tmp/;
-    my @include_globs = map "*.$_", Config::Any->extensions();
 
-    if (! -d $jobs_dir) {
-        $self->fatal(3, "The jobs directory ($jobs_dir) does not exist.");
+    my @job_files = eval { jobConfigFiles($jobs_dir) };
+    if ($EVAL_ERROR) {
+        $self->fatal(3, "$EVAL_ERROR");
     }
-
-    # find jobs configuration files
-    my $rule =  File::Find::Rule->new;
-    my @job_files = $rule->file()
-        ->name( @include_globs )
-            ->not( $rule->new->name( @exclude_globs ) )
-                ->maxdepth(1)
-                    ->in($jobs_dir);
     if (! @job_files) {
         $self->fatal(3, "No job configuration file could be found in the "
                          . "jobs directory ($jobs_dir).");
