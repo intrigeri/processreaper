@@ -239,7 +239,7 @@ sub jobConfigFiles {
 
 =head2 runJobs
 
-FIXME
+Run all configured jobs.
 
 =cut
 sub runJobs {
