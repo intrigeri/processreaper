@@ -376,7 +376,7 @@ sub findAndReadJobsConfig {
         if ($EVAL_ERROR) {
             $self->fatal(8, "Could not create job object:\n$EVAL_ERROR");
         }
-        return $job;
+        $job;
     } @{$raw_cfany};
 }
 
