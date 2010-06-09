@@ -2,16 +2,16 @@ libapp-procreaper-perl (0.3) unstable; urgency=low
 
   * New upstream release.
 
- -- intrigeri <intrigeri@boum.org>  Thu, 03 Jun 2010 13:11:34 +0200
+ -- Ben Voui <intrigeri@boum.org>  Thu, 03 Jun 2010 13:11:34 +0200
 
 libapp-procreaper-perl (0.2-1) unstable; urgency=low
 
   * New upstream release.
 
- -- intrigeri <intrigeri@boum.org>  Sun, 30 May 2010 01:04:02 +0200
+ -- Ben Voui <intrigeri@boum.org>  Sun, 30 May 2010 01:04:02 +0200
 
 libapp-procreaper-perl (0.01-1) unstable; urgency=low
 
   * Initial Release.
 
- -- intrigeri <intrigeri@boum.org>  Tue, 25 May 2010 21:09:52 +0200
+ -- Ben Voui <intrigeri@boum.org>  Tue, 25 May 2010 21:09:52 +0200
