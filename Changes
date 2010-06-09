@@ -1,5 +1,9 @@
 Revision history for App-ProcReaper
 
+0.3.3   20100609
+        * Feature: Added an option to specify the signal to be used
+          in order to kill a process.
+
 0.3.2   20100609
         * Bugfix: only the first job config file was used.
 
