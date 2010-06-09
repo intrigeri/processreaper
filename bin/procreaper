@@ -91,6 +91,7 @@ The standalone and daemon modes share the following command-line options:
     --verbose, -v             Verbosity/logging level:
                               fatal, error, warn, info, debug, trace
     --dry-run, -t             Display what would be done, but do not act
+    --signal,  -s             Send this signal to kill a process
 
 The following command-line options are specific to the daemon mode:
 
@@ -109,6 +110,7 @@ These settings can be set in the daemon configuration file:
                   globally. When enabled globally, individual jobs'
                   dry_run settings are ignored.
     verbose       Logging level: fatal, error, warn, info, debug, trace
+    signal        Send this signal to kill a process
 
 Only one job can be run in standalone mode, whereas the daemon
 configuration file allows to define a list of jobs.

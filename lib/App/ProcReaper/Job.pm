@@ -157,6 +157,16 @@ has 'exclude_predicate' => (
     default => sub { sub { 0 } },
 );
 
+has 'signal' => (
+    documentation => 'Send this signal to kill a process',
+    traits => [ 'Getopt' ],
+    cmd_aliases => [qw/ s /],
+    is => 'ro',
+    isa => 'Int',
+    required => 1,
+    default => 15,
+);
+
 
 =head1 CONSTRUCTORS
 
@@ -380,9 +390,10 @@ sub killProcesses {
 
     map {
         my $pid = $_->pid;
-        $self->info("job '" . $self->name . "': killing " . $_->cmndline . "[$pid] (uid=" . $_->uid . ", gid=" . $_->gid . ')');
+        $self->info("job '" . $self->name . "': sending signal " . $self->signal
+                  . " to " . $_->cmndline . "[$pid] (uid=" . $_->uid . ", gid=" . $_->gid . ')');
         unless ($self->dry_run) {
-            $_->kill(15)
+            $_->kill($self->signal)
                 or $self->warn("Could not send signal 15 to process $pid");
         }
     } grep { $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
