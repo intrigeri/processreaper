@@ -1,0 +1,11 @@
+For a Debian (Squeeze or newer) system, the dependencies are listed
+the debian/control file. A Debian package can be built using debuild
+or similar.
+
+To install this program on non-Debian systems, run the following
+commands:
+
+	perl Makefile.PL
+	make
+	make test
+	make install
