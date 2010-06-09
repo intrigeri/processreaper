@@ -1,0 +1,10 @@
+Q: The minimum age selector seems to be ignored when I run procreaper
+   inside a Linux VServer. How can I fix it?
+
+A: Disable the VIRT_UPTIME context flag for this VServer in
+   /etc/vservers/NAME/cflags (or /etc/vservers/NAME/flags on older
+   setups). If a VIRT_UPTIME line is in this configuration file,
+   prepend it with an exclamation mark (!). Else, add the following
+   line to this file, creating it if needed:
+
+     !VIRT_UPTIME
