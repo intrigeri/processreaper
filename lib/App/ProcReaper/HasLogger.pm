@@ -1,5 +1,18 @@
 package App::ProcReaper::HasLogger;
 
+=head1 NAME
+
+App::ProcReaper::HasLogger - role providing a logger attribute for App::ProcReaper
+
+=cut
+
+=head1 SYNOPSIS
+
+Have a look to App::ProcReaper for a full-blown real life
+usage example.
+
+=cut
+
 use Moose::Role;
 
 requires 'verbose';
