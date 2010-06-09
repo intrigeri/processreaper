@@ -36,4 +36,4 @@ requires:
 resources:
   license: http://www.gnu.org/licenses/gpl.html
   repository: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
-version: 0.3
+version: 0.3.1
