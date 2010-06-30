@@ -332,12 +332,6 @@ sub isIncluded {
     my $self = shift;
     my $proc = shift;
 
-    if (defined $self->age) {
-        $self->isOldEnough($proc) || return 0;
-    }
-    if (defined $self->include_predicate) {
-        $self->include_predicate->($proc) || return 0;
-    }
     if (defined $self->include_cmd) {
         my $cmd_re = $self->include_cmd;
         $proc->cmndline =~ m/$cmd_re/ || return 0;
@@ -345,6 +339,12 @@ sub isIncluded {
     if (defined $self->include_uid) {
         my $uid_re = $self->include_uid;
         $proc->uid =~ m/$uid_re/ || return 0;
+    }
+    if (defined $self->age) {
+        $self->isOldEnough($proc) || return 0;
+    }
+    if (defined $self->include_predicate) {
+        $self->include_predicate->($proc) || return 0;
     }
 
     # NB: BUILD checked that at least of on theses selectors was defined
@@ -361,9 +361,6 @@ sub isExcluded {
     my $self = shift;
     my $proc = shift;
 
-    if (defined $self->exclude_predicate) {
-        return 1 if $self->exclude_predicate->($proc);
-    }
     if (defined $self->exclude_cmd) {
         my $cmd_re = $self->exclude_cmd;
         return 1 if $proc->cmndline =~ m/$cmd_re/;
@@ -371,6 +368,9 @@ sub isExcluded {
     if (defined $self->exclude_uid) {
         my $uid_re = $self->exclude_uid;
         return 1 if $proc->uid =~ m/$uid_re/;
+    }
+    if (defined $self->exclude_predicate) {
+        return 1 if $self->exclude_predicate->($proc);
     }
 
     return 0;
