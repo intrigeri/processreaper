@@ -12,7 +12,7 @@ and App::ProcReaper::Daemon to build real applications.
 =cut
 
 use Moose;
-use version; our $VERSION = qv('0.3.3');
+use version; our $VERSION = qv('0.3.4');
 
 
 =head1 SYNOPSIS

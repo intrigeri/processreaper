@@ -1,3 +1,10 @@
+libapp-procreaper-perl (0.3.4) unstable; urgency=low
+
+  * Optimization: run cheap include/exclude tests before expensive
+    ones.
+
+ -- Ben Voui <intrigeri@boum.org>  Wed, 30 Jun 2010 13:48:39 +0200
+
 libapp-procreaper-perl (0.3.3) unstable; urgency=low
 
   * Feature: Added an option to specify the signal to be used
