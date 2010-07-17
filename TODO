@@ -4,6 +4,11 @@
 
 # Debian package
 
+# refactor
+
+- try using MooseX::Singleton for ::Logger => avoid ugly duplicating
+  of Logger object to Job's when running in daemon mode
+
 # misc
 
 - git grep FIXME
