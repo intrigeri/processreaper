@@ -331,6 +331,7 @@ sub applyJobsConfig {
 =head2 findAndReadJobsConfig
 
 Find and load jobs configuration from $self->configdir/jobs.d/.
+Returns a list of App::ProcReaper::Job objects.
 
 =cut
 sub findAndReadJobsConfig {
