@@ -167,50 +167,7 @@ has 'signal' => (
     default => 15,
 );
 
-
 =head1 CONSTRUCTORS
-
-=head2 around BUILDARGS
-
-If the from_config_file init arg is passed, check every other init
-arg's NoConfigFile attribute.
-
-Returns a App::ProcReaper::Job on success,
-an error string on failure.
-
-=cut
-around BUILDARGS => sub {
-    my $orig = shift;
-    my $class = shift;
-    my %init_args;
-    # distinguish between a hash reference and a plain hash
-    if (exists $_[0] && ref $_[0] eq 'HASH') {
-        %init_args = %{$_[0]};
-    }
-    else {
-        %init_args = @_;
-    }
-
-    if (exists $init_args{from_config_file}
-        && defined $init_args{from_config_file}
-        && $init_args{from_config_file}) {
-
-        my $cfg_file = delete $init_args{from_config_file};
-        map {
-            if ($class->can($_)) {
-                my $attr = $class->meta->get_attribute($_);
-                if (defined $attr
-                    && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
-                    croak "The forbidden '$_' setting was found in '$cfg_file'.";
-                }
-            } else {
-                croak "An invalid parameter ($_) was found in '$cfg_file'.";
-            }
-        } keys %init_args;
-    }
-
-    return $class->$orig(%init_args);
-};
 
 
 =head2 BUILD
@@ -233,6 +190,8 @@ sub BUILD {
 Create, and return, a App::ProcReaper::Job object from the passed
 Config::Any file->config item.
 
+Check every init arg's NoConfigFile attribute.
+
 =cut
 sub newFromConfig {
     my $class = shift;
@@ -241,9 +200,20 @@ sub newFromConfig {
     my @cfg_files = keys %{$cfg}; # there's only one, but still...
     my $cfg_file =  $cfg_files[0];
     my %cfg_settings = %{$cfg->{$cfg_file}};
-    $cfg_settings{from_config_file} = $cfg_file;
 
-    return App::ProcReaper::Job->new(%cfg_settings);
+    map {
+        if ($class->can($_)) {
+            my $attr = $class->meta->get_attribute($_);
+            if (defined $attr
+                && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                croak "The forbidden '$_' setting was found in '$cfg_file'.";
+            }
+        } else {
+            croak "An invalid parameter ($_) was found in '$cfg_file'.";
+        }
+    } keys %cfg_settings;
+
+    return $class->new(%cfg_settings);
 }
 
 =head2 hasEnoughSelectors
