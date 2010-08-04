@@ -16,8 +16,7 @@ for full-blown real life usage examples.
 use MooseX::Types::DateTimeX qw(Duration);
 
 use Moose;
-with 'App::ProcReaper::HasVerbose';
-with 'App::ProcReaper::HasLogger';
+with 'App::ProcReaper::HasChrome';
 with 'App::ProcReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
@@ -194,8 +193,9 @@ Check every init arg's NoConfigFile attribute.
 
 =cut
 sub newFromConfig {
-    my $class = shift;
-    my $cfg   = shift; # hashref
+    my $class  = shift;
+    my $chrome = shift;
+    my $cfg    = shift; # hashref
 
     my @cfg_files = keys %{$cfg}; # there's only one, but still...
     my $cfg_file =  $cfg_files[0];
@@ -213,7 +213,7 @@ sub newFromConfig {
         }
     } keys %cfg_settings;
 
-    return $class->new(%cfg_settings);
+    return $class->new(chrome => $chrome, %cfg_settings);
 }
 
 =head2 hasEnoughSelectors

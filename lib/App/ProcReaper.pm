@@ -14,6 +14,7 @@ and App::ProcReaper::Daemon to build real applications.
 use Moose;
 use version; our $VERSION = qv('0.3.4');
 
+use Data::Dumper;
 
 =head1 SYNOPSIS
 
@@ -26,8 +27,8 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 =cut
 
 use MooseX::StrictConstructor;
+with 'App::ProcReaper::HasChrome';
 with 'App::ProcReaper::HasVerbose';
-with 'App::ProcReaper::HasLogger';
 with 'App::ProcReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
@@ -54,6 +55,20 @@ has 'usage' => (
              . "Run 'procreaper --usage' for detailed usage information.\n",
 );
 
+=head1 CONSTRUCTORS
+
+=head2 BUILD
+
+=cut
+
+sub BUILD {
+    my $self = shift;
+
+    # propagate the verbose attribute to the chrome object
+    $self->chrome->verbose($self->verbose);
+
+    $self->debug(Dumper($self));
+}
 
 =head1 METHODS
 

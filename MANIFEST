@@ -16,7 +16,9 @@ inc/Module/Install/Scripts.pm
 inc/Module/Install/Win32.pm
 inc/Module/Install/WriteAll.pm
 lib/App/ProcReaper.pm
+lib/App/ProcReaper/Chrome.pm
 lib/App/ProcReaper/Daemon.pm
+lib/App/ProcReaper/HasChrome.pm
 lib/App/ProcReaper/HasDryRun.pm
 lib/App/ProcReaper/HasLogger.pm
 lib/App/ProcReaper/HasVerbose.pm

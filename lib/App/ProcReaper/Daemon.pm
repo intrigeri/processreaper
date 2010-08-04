@@ -124,12 +124,6 @@ has '+basedir' => (
     traits        => [qw/NoConfigFile/],
 );
 
-# force these inherited attributes, that have the NoConfigFile trait
-# applied, to appear in $self->meta->get_attribute,
-# so that a clear error message is displayed when setting these in
-# the config file.
-has '+logger' => ();
-
 =head1 METHOD MODIFIERS
 
 =head2 after start
@@ -194,12 +188,6 @@ sub BUILD {
         if ($self->dry_run) {
             map { $_->dry_run(1) } @{$self->jobs};
         }
-
-        # propagate the verbose attribute and logger object to each job
-        map { $_->verbose($self->verbose) } @{$self->jobs};
-        map { $_->logger($self->logger)   } @{$self->jobs};
-
-        $self->debug(Dumper($self));
     }
 }
 
@@ -372,7 +360,7 @@ sub findAndReadJobsConfig {
 
     # create and return jobs objects
     return map {
-        my $job = eval { App::ProcReaper::Job->newFromConfig($_); };
+        my $job = eval { App::ProcReaper::Job->newFromConfig($self->chrome, $_); };
         if ($EVAL_ERROR) {
             $self->fatal(8, "Could not create job object:\n$EVAL_ERROR");
         }
