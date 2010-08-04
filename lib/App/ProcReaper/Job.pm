@@ -25,6 +25,7 @@ use Carp;
 use DateTime;
 use DateTime::Duration;
 use Proc::ProcessTable;
+use signatures;
 
 =head1 TYPES
 
@@ -189,9 +190,7 @@ Config::Any file->config item.
 Check every init arg's NoConfigFile attribute.
 
 =cut
-sub newFromConfig {
-    my ($class, $chrome, $cfg) = @_;
-
+sub newFromConfig ($class, $chrome, $cfg) {
     my @cfg_files = keys %{$cfg}; # there's only one, but still...
     my $cfg_file =  $cfg_files[0];
     my %cfg_settings = %{$cfg->{$cfg_file}};
