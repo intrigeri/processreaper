@@ -12,3 +12,4 @@
 # misc
 
 - git grep FIXME
+- daemon mode: warn if no job is configured
