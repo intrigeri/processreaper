@@ -29,5 +29,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
+no Moose::Util::TypeConstraints;
 1;

@@ -1,5 +1,3 @@
-package App::ProcReaper::Job;
-
 =head1 NAME
 
 App::ProcReaper::Job - an App::ProcReaper job
@@ -13,19 +11,20 @@ for full-blown real life usage examples.
 
 =cut
 
-use MooseX::Types::DateTimeX qw(Duration);
+use MooseX::Declare;
 
-use Moose;
+class App::ProcReaper::Job {
+
 with 'App::ProcReaper::HasChrome';
 with 'App::ProcReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
+use MooseX::Types::DateTimeX qw(Duration);
 use Moose::Util::TypeConstraints;
 use Carp;
 use DateTime;
 use DateTime::Duration;
 use Proc::ProcessTable;
-
 
 =head1 TYPES
 
@@ -174,9 +173,7 @@ has 'signal' => (
 Check options sanity.
 
 =cut
-sub BUILD {
-    my $self = shift;
-
+method BUILD {
     $self->hasEnoughSelectors()
         || $self->fatal(
             2,
@@ -193,9 +190,7 @@ Check every init arg's NoConfigFile attribute.
 
 =cut
 sub newFromConfig {
-    my $class  = shift;
-    my $chrome = shift;
-    my $cfg    = shift; # hashref
+    my ($class, $chrome, $cfg) = @_;
 
     my @cfg_files = keys %{$cfg}; # there's only one, but still...
     my $cfg_file =  $cfg_files[0];
@@ -221,9 +216,7 @@ sub newFromConfig {
 Require at least one of the age or include_* selectors.
 
 =cut
-sub hasEnoughSelectors {
-    my $self = shift;
-
+method hasEnoughSelectors {
     if (defined $self->age
         || defined $self->include_predicate
         || defined $self->include_uid
@@ -245,14 +238,10 @@ sub hasEnoughSelectors {
 Prepend the fatal message with useful information.
 
 =cut
-around 'fatal' => sub {
-    my $inner = shift;
-    my $self  = shift;
-    my $code  = shift;
-    my @msg   = @_;
-
-    $inner->($self, $code, '(Job ' . $self->name . ') ' . join(' ', @msg));
-};
+around fatal (Int $code) {
+    shift; shift; shift; # remove $orig, $self and $code from @_
+    $orig->($self, $code, '(Job ' . $self->name . ') ' . join(' ', @_));
+}
 
 =head1 METHODS
 
@@ -263,9 +252,7 @@ around 'fatal' => sub {
 Do the real work.
 
 =cut
-sub run {
-    my $self = shift;
-
+method run {
     $self->debug("In App::ProcReaper::Job::run for job '" . $self->name . "' (dry_run=" . $self->dry_run . ")");
     $self->killProcesses();
 }
@@ -276,10 +263,7 @@ Does a process satisfy the age selector?
 Argument is a Proc::ProcessTable::Process.
 
 =cut
-sub isOldEnough {
-    my $self = shift;
-    my $proc = shift;
-
+method isOldEnough ($proc) {
     my $proc_start = DateTime->from_epoch(
         epoch => $proc->start,
         time_zone => 'floating'
@@ -298,10 +282,7 @@ Predicate: shall the passed process be included?
 Argument is a Proc::ProcessTable::Process.
 
 =cut
-sub isIncluded {
-    my $self = shift;
-    my $proc = shift;
-
+method isIncluded ($proc) {
     if (defined $self->include_cmd) {
         my $cmd_re = $self->include_cmd;
         $proc->cmndline =~ m/$cmd_re/ || return 0;
@@ -327,10 +308,7 @@ Predicate: shall the passed process be excluded?
 Argument is a Proc::ProcessTable::Process.
 
 =cut
-sub isExcluded {
-    my $self = shift;
-    my $proc = shift;
-
+method isExcluded ($proc) {
     if (defined $self->exclude_cmd) {
         my $cmd_re = $self->exclude_cmd;
         return 1 if $proc->cmndline =~ m/$cmd_re/;
@@ -352,8 +330,7 @@ Kill all running process for which the filter function returns
 a true value.
 
 =cut
-sub killProcesses {
-    my $self   = shift;
+method killProcesses {
     my $t      = new Proc::ProcessTable;
 
     $self->debug("In App::ProcReaper::Job::killProcesses");
@@ -369,6 +346,7 @@ sub killProcesses {
     } grep { $self->isIncluded($_) && ! $self->isExcluded($_) } @{ $t->table };
 }
 
+} # end of the class
 
 =head1 COPYRIGHT
 
@@ -378,6 +356,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
-__PACKAGE__->meta->make_immutable(inline_constructor => 0);
+no MooseX::Declare;
 1; # End of App::ProcReaper::Job

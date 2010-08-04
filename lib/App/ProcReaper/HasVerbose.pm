@@ -1,5 +1,3 @@
-package App::ProcReaper::HasVerbose;
-
 =head1 NAME
 
 App::ProcReaper::HasVerbose - verbosity role for App::ProcReaper
@@ -13,22 +11,24 @@ usage example.
 
 =cut
 
-use Moose::Role;
-with 'MooseX::Getopt::Dashes';
+use MooseX::Declare;
 
-use MooseX::Types::LogLevel  qw(LogLevel);
-use MooseX::Getopt::OptionTypeMap;
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'LogLevel', '=s' );
+role App::ProcReaper::HasVerbose with MooseX::Getopt::Dashes {
 
-has 'verbose' => (
-   documentation => 'Verbosity: fatal, error, warn, info, debug, trace',
-   traits => [ 'Getopt' ],
-   cmd_aliases => [qw/ v /],
-   is => 'rw',
-   isa => 'LogLevel',
-   required => 1,
-   default => 'info',
-);
+    use MooseX::Types::LogLevel  qw(LogLevel);
+    use MooseX::Getopt::OptionTypeMap;
+    MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'LogLevel', '=s' );
+
+    has 'verbose' => (
+        documentation => 'Verbosity: fatal, error, warn, info, debug, trace',
+        traits => [ 'Getopt' ],
+        cmd_aliases => [qw/ v /],
+        is => 'rw',
+        isa => 'LogLevel',
+        required => 1,
+        default => 'info',
+    );
+}
 
 
 =head1 COPYRIGHT
@@ -39,5 +39,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
+no MooseX::Declare;
 1; # End of App::ProcReaper::HasVerbose

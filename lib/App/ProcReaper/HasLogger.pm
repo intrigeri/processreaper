@@ -1,5 +1,3 @@
-package App::ProcReaper::HasLogger;
-
 =head1 NAME
 
 App::ProcReaper::HasLogger - role providing a logger attribute for App::ProcReaper
@@ -13,10 +11,11 @@ usage example.
 
 =cut
 
-use Moose::Role;
+use MooseX::Declare;
+
+role App::ProcReaper::HasLogger with MooseX::Getopt::Dashes {
 
 requires 'verbose';
-with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Logger;
 
 =head1 ATTRIBUTES
@@ -42,9 +41,7 @@ has 'logger' => (
 The post-construction method.
 
 =cut
-sub BUILD {
-    my $self = shift;
-
+method BUILD {
     $self->logger->verbose($self->verbose);
 }
 
@@ -58,13 +55,13 @@ sub BUILD {
 Propagate the verbose attribute to the logger object.
 
 =cut
-after 'verbose' => sub {
-    my $self = shift;
-
-    if (@_) {
+after verbose ($newval?) {
+    if (defined $newval) {
         $self->logger->verbose($self->verbose);
     }
-};
+}
 
-no Moose;
+}
+
+no MooseX::Declare;
 1; # End of App::ProcReaper::HasLogger

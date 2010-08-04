@@ -1,5 +1,3 @@
-package App::ProcReaper::Chrome;
-
 =head1 NAME
 
 App::ProcReaper::Chrome - chrome class for applications based on App::ProcReaper
@@ -13,10 +11,16 @@ App::ProcReaper::Daemon for full-blown real life usage examples.
 
 =cut
 
-use Moose;
-use MooseX::StrictConstructor;
-with 'App::ProcReaper::HasVerbose';
-with 'App::ProcReaper::HasLogger';
+use MooseX::Declare;
+# use MooseX::StrictConstructor;
+
+class App::ProcReaper::Chrome {
+
+    # force the role application in correct order
+    with 'App::ProcReaper::HasVerbose';
+    with 'App::ProcReaper::HasLogger';
+
+}
 
 =head1 COPYRIGHT
 
@@ -26,6 +30,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
-__PACKAGE__->meta->make_immutable(inline_constructor => 0);
+# no Moose;
 1; # End of App::ProcReaper::Chrome

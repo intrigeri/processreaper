@@ -1,5 +1,3 @@
-package App::ProcReaper;
-
 =head1 NAME
 
 App::ProcReaper - kill processes based on their age and other criteria
@@ -11,8 +9,10 @@ and App::ProcReaper::Daemon to build real applications.
 
 =cut
 
-use Moose;
+use MooseX::Declare;
 use version; our $VERSION = qv('0.3.4');
+
+class App::ProcReaper {
 
 use Data::Dumper::Concise;
 
@@ -59,15 +59,12 @@ has 'usage' => (
 
 =head2 BUILD
 
+Propagate the verbose attribute to the chrome object
+
 =cut
 
-sub BUILD {
-    my $self = shift;
-
-    # propagate the verbose attribute to the chrome object
+method BUILD {
     $self->chrome->verbose($self->verbose);
-
-    $self->debug(Dumper($self));
 }
 
 =head1 METHODS
@@ -80,9 +77,11 @@ Override MooseX::Getopt::Basic's default format to take care
 of the daemon commands.
 
 =cut
-sub _usage_format {
+method _usage_format {
     return "usage: %c ( status | restart | stop | start %o )";
 }
+
+} # end of the class
 
 =head1 AUTHOR
 
@@ -111,6 +110,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
-__PACKAGE__->meta->make_immutable(inline_constructor => 0);
+no MooseX::Declare;
 1; # End of App::ProcReaper

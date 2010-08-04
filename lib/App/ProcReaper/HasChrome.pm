@@ -1,5 +1,3 @@
-package App::ProcReaper::HasChrome;
-
 =head1 NAME
 
 App::ProcReaper::HasChrome - role for anything App::ProcReaper-related that needs a chrome
@@ -13,19 +11,22 @@ usage example.
 
 =cut
 
-use Moose::Role;
+use MooseX::Declare;
 
-with 'MooseX::Getopt::Dashes';
-use App::ProcReaper::Chrome;
+role App::ProcReaper::HasChrome with MooseX::Getopt::Dashes {
 
-has 'chrome' => (
-    is       => 'rw',
-    isa      => 'App::ProcReaper::Chrome',
-    traits   => [ 'NoGetopt', 'NoConfigFile' ],
-    required => 1,
-    handles  => [ qw( syslog facility fatal error warn info debug ) ],
-    default  => sub { App::ProcReaper::Chrome->new() },
-);
+    use App::ProcReaper::Chrome;
+
+    has 'chrome' => (
+        is       => 'rw',
+        isa      => 'App::ProcReaper::Chrome',
+        traits   => [ 'NoGetopt', 'NoConfigFile' ],
+        required => 1,
+        handles  => [ qw( syslog facility fatal error warn info debug ) ],
+        default  => sub { App::ProcReaper::Chrome->new() },
+    );
+
+}
 
 
 =head1 COPYRIGHT
@@ -36,5 +37,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
+no MooseX::Declare;
 1; # End of App::ProcReaper::HasChrome

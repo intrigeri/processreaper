@@ -1,5 +1,3 @@
-package App::ProcReaper::Daemon;
-
 =head1 NAME
 
 App::ProcReaper::Daemon - daemon mode for App::ProcReaper
@@ -12,16 +10,19 @@ Have a look to bin/procreaper for a full-blown real life usage example.
 
 =cut
 
-use Moose;
+use MooseX::Declare;
 use MooseX::StrictConstructor;
+
+class App::ProcReaper::Daemon {
+
+# force applying this before defining the rest of the class
+extends 'App::ProcReaper';
+with 'MooseX::Daemonize';
+with 'MooseX::Getopt::Dashes';
 
 use MooseX::Types::DateTimeX qw(Duration);
 use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
-
-extends 'App::ProcReaper';
-with 'MooseX::Daemonize';
-with 'MooseX::Getopt::Dashes';
 
 use App::ProcReaper::Job;
 use Carp;
@@ -131,26 +132,22 @@ has '+basedir' => (
 Run the daemon infinite loop.
 
 =cut
-after start => sub {
-    my $self = shift;
-
+after start {
     return unless $self->is_daemon;
 
     while (1) {
         $self->runJobs();
         sleep $self->every->in_units('seconds');
     }
-};
+}
 
 =head2 after is_daemon
 
 When the is_daemon attribute changes, accordingly set the syslog one.
 
 =cut
-after is_daemon => sub {
-    my $self = shift;
-
-    if (@_) {
+after is_daemon ($newval?) {
+    if (defined $newval) {
         if ($self->is_daemon && ! $self->foreground) {
             $self->syslog(1);
         }
@@ -158,8 +155,7 @@ after is_daemon => sub {
             $self->syslog(0);
         }
     }
-
-};
+}
 
 =head1 CONSTRUCTORS
 
@@ -173,9 +169,7 @@ The post-construction method.
 - Propagate settings to the configured jobs.
 
 =cut
-sub BUILD {
-    my $self  = shift;
-
+method BUILD {
     if ( $self->command =~ /^(start|restart)$/ ) {
 
         $self->debug("Configuration files extensions supported by Config::Any are: "
@@ -188,6 +182,8 @@ sub BUILD {
         if ($self->dry_run) {
             map { $_->dry_run(1) } @{$self->jobs};
         }
+
+        $self->debug(Dumper($self));
     }
 }
 
@@ -203,7 +199,7 @@ passed as an argument.
 
 =cut
 sub jobConfigFiles {
-    my $jobs_dir = shift;
+    my ($jobs_dir) = @_;
 
     if (! -d $jobs_dir) {
         croak "The jobs directory ($jobs_dir) does not exist.";
@@ -230,9 +226,7 @@ sub jobConfigFiles {
 Run all configured jobs.
 
 =cut
-sub runJobs {
-    my $self = shift;
-
+method runJobs {
     $self->debug("In App::ProcReaper::Daemon::runJobs");
 
     map { $_->run() } @{$self->jobs};
@@ -243,8 +237,8 @@ sub runJobs {
 Apply to the daemon object the configuration passed as a hash.
 
 =cut
-sub applyDaemonConfig {
-    my $self = shift;
+method applyDaemonConfig {
+    shift;
     my %config = @_;
 
     map {
@@ -284,9 +278,7 @@ This method tries to find a configuration file written in a supported
 format, called daemon.EXT, lying in $self->configdir.
 
 =cut
-sub findAndReadDaemonConfig {
-    my $self = shift;
-
+method findAndReadDaemonConfig {
     if (! -d $self->configdir) {
         croak "The configuration directory (" . $self->configdir . ") does not exist.";
     }
@@ -322,9 +314,8 @@ sub findAndReadDaemonConfig {
 Add the passed list of jobs objects to $self->jobs.
 
 =cut
-sub applyJobsConfig {
-    my $self = shift;
-
+method applyJobsConfig {
+    shift;
     map { $self->add_job($_) } @_;
 }
 
@@ -334,9 +325,7 @@ Find and load jobs configuration from $self->configdir/jobs.d/.
 Returns a list of App::ProcReaper::Job objects.
 
 =cut
-sub findAndReadJobsConfig {
-    my $self = shift;
-
+method findAndReadJobsConfig {
     my $jobs_dir = File::Spec->catdir( $self->configdir, 'jobs.d' );
 
     my @job_files = eval { jobConfigFiles($jobs_dir) };
@@ -369,6 +358,9 @@ sub findAndReadJobsConfig {
     } @{$raw_cfany};
 }
 
+} # end of the class
+
+
 =head1 COPYRIGHT
 
 Copyright 2010 intrigeri <intrigeri@boum.org>
@@ -377,6 +369,5 @@ Licensed under the GNU GPL version 3 or any later version.
 
 =cut
 
-no Moose;
-__PACKAGE__->meta->make_immutable(inline_constructor => 0);
+no MooseX::Declare;
 1; # End of App::ProcReaper::Daemon
