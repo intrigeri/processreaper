@@ -2,7 +2,8 @@ Source: libapp-procreaper-perl
 Section: perl
 Priority: optional
 Build-Depends: debhelper (>= 7.2.13)
-Build-Depends-Indep: libconfig-any-perl (>= 0.10), libdatetime-perl,
+Build-Depends-Indep: libconfig-any-perl (>= 0.10),
+ libdata-dumper-concise-perl (>= 1.100), libdatetime-perl,
  libfile-find-rule-perl (>= 0.32), libgetopt-long-descriptive-perl (>= 0.081),
  libmoose-perl (>= 0.54), libmoosex-daemonize-perl (>= 0.10),
  libmoosex-getopt-perl (>= 0.18), libmoosex-strictconstructor-perl (>= 0.06),
@@ -18,6 +19,7 @@ Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
 Package: procreaper
 Architecture: all
 Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
+ libdata-dumper-concise-perl (>= 1.100),
  libdatetime-perl, libfile-find-rule-perl (>= 0.32),
  libgetopt-long-descriptive-perl (>= 0.081), libmoose-perl (>= 0.54),
  libmoosex-daemonize-perl (>= 0.10), libmoosex-getopt-perl (>= 0.18),

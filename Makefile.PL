@@ -7,6 +7,7 @@ license  'GPL-3+';
 
 requires (
     'Config::Any' => '0.10',
+    'Data::Dumper::Concise' => '1.100',
     'DateTime' => '0',
     'File::Find::Rule' => '0.32',
     'Getopt::Long::Descriptive' => '0.081',

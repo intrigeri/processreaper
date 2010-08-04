@@ -26,7 +26,7 @@ with 'MooseX::Getopt::Dashes';
 use App::ProcReaper::Job;
 use Carp;
 use Config::Any ();
-use Data::Dumper;
+use Data::Dumper::Concise;
 use English qw( -no_match_vars );
 use File::Find::Rule;
 use MooseX::Types::Path::Class qw( File Dir );

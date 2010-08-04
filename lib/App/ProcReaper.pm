@@ -14,7 +14,7 @@ and App::ProcReaper::Daemon to build real applications.
 use Moose;
 use version; our $VERSION = qv('0.3.4');
 
-use Data::Dumper;
+use Data::Dumper::Concise;
 
 =head1 SYNOPSIS
 
