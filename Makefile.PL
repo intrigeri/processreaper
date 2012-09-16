@@ -1,7 +1,7 @@
 use inc::Module::Install;
 
-name     'App-ProcReaper';
-all_from 'lib/App/ProcReaper.pm';
+name     'App-ProcessReaper';
+all_from 'lib/App/ProcessReaper.pm';
 author   q{intrigeri <intrigeri@boum.org>};
 license  'GPL-3+';
 
@@ -31,7 +31,7 @@ build_requires (
 
 resources(
     'license',    => 'http://www.gnu.org/licenses/gpl.html',
-    'repository', => 'git://gaffer.ptitcanardnoir.org/App-ProcReaper.git',
+    'repository', => 'git://gaffer.ptitcanardnoir.org/App-ProcessReaper.git',
 );
 
 install_script glob('bin/*');

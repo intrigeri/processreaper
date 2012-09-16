@@ -1,0 +1,13 @@
+# Uncomment to start the processreaper daemon on system startup.
+#
+#   Note: the daemon configuration file configuration file must be
+#   created first, using any format supported by Config::Any.
+#   It must be saved to /etc/processreaper/daemon.EXTENSION, e.g.
+#   /etc/processreaper/daemon.yml.
+#
+#START_PROCREAPER_DAEMON=yes
+
+# Uncomment to pass additional startup options to the processreaper daemon
+#
+#PROCREAPER_OPTS="--verbose debug --configdir  /alternative/config/dir"
+#PROCREAPER_OPTS="--verbose error --configfile /etc/processreaper/alternative-daemon.xml"

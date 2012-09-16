@@ -1,4 +1,4 @@
-Source: libapp-procreaper-perl
+Source: libapp-processreaper-perl
 Section: perl
 Priority: optional
 Build-Depends: debhelper (>= 7.2.13)
@@ -16,9 +16,9 @@ Build-Depends-Indep: libconfig-any-perl (>= 0.10),
  perl (>= 5.10.1)
 Maintainer: Ben Voui <intrigeri@boum.org>
 Standards-Version: 3.8.4
-Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
+Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcessReaper.git
 
-Package: procreaper
+Package: processreaper
 Architecture: all
 Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
  libdata-dumper-concise-perl (>= 1.100),
@@ -34,14 +34,14 @@ Depends: ${misc:Depends}, ${perl:Depends}, libconfig-any-perl (>= 0.10),
  libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl,
  perl (>= 5.10.1)
 Description: kill processes based on their age and other criteria
- procreaper kills processes based on various criteria, including:
+ processreaper kills processes based on various criteria, including:
  .
   * age
   * regexp of included / excluded UID
   * regexp of included / excluded command line
   * any custom predicate written in Perl.
  .
- procreaper can either be used as a standalone command or as a daemon
+ processreaper can either be used as a standalone command or as a daemon
  that acts on a regular basis.
  .
  For greater ease of use:

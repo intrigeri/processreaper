@@ -15,7 +15,7 @@ license: 'GPL v3 or higher'
 meta-spec:
   url: http://module-build.sourceforge.net/META-spec-v1.4.html
   version: 1.4
-name: App-ProcReaper
+name: App-ProcessReaper
 no_index:
   directory:
     - inc
@@ -38,5 +38,5 @@ requires:
   version: 0.77
 resources:
   license: http://www.gnu.org/licenses/gpl.html
-  repository: git://gaffer.ptitcanardnoir.org/App-ProcReaper.git
+  repository: git://gaffer.ptitcanardnoir.org/App-ProcessReaper.git
 version: 0.3.4

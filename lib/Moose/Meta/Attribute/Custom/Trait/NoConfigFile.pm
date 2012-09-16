@@ -3,13 +3,13 @@ package Moose::Meta::Attribute::Custom::Trait::NoConfigFile;
 =head1 NAME
 
 Moose::Meta::Attribute::Custom::Trait::NoConfigFile - register the
-App::ProcReaper::Meta::Attribute::Trait::NoConfigFile trait.
+App::ProcessReaper::Meta::Attribute::Trait::NoConfigFile trait.
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to App::ProcReaper::Daemon for an usage example.
+Have a look to App::ProcessReaper::Daemon for an usage example.
 
 =cut
 
@@ -22,11 +22,11 @@ use Moose;
 =head2 register_implementation
 
 Register the
-App::ProcReaper::Meta::Attribute::Trait::NoConfigFile trait.
+App::ProcessReaper::Meta::Attribute::Trait::NoConfigFile trait.
 
 =cut
 sub register_implementation {
-    'App::ProcReaper::Meta::Attribute::Trait::NoConfigFile'
+    'App::ProcessReaper::Meta::Attribute::Trait::NoConfigFile'
 }
 
 

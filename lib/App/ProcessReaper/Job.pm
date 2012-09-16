@@ -1,22 +1,22 @@
 =head1 NAME
 
-App::ProcReaper::Job - an App::ProcReaper job
+App::ProcessReaper::Job - an App::ProcessReaper job
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to App::ProcReaper::Standalone and App::ProcReaper::Daemon
+Have a look to App::ProcessReaper::Standalone and App::ProcessReaper::Daemon
 for full-blown real life usage examples.
 
 =cut
 
 use MooseX::Declare;
 
-class App::ProcReaper::Job {
+class App::ProcessReaper::Job {
 
-with 'App::ProcReaper::HasChrome';
-with 'App::ProcReaper::HasDryRun';
+with 'App::ProcessReaper::HasChrome';
+with 'App::ProcessReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
 use MooseX::Types::DateTimeX qw(Duration);
@@ -31,33 +31,33 @@ use signatures;
 
 =cut
 
-subtype 'App::ProcReaper::ArrayRefOfJobs'
-    => as 'ArrayRef[App::ProcReaper::Job]'
+subtype 'App::ProcessReaper::ArrayRefOfJobs'
+    => as 'ArrayRef[App::ProcessReaper::Job]'
     => message { "This is not a valid list of jobs." };
 
-subtype 'App::ProcReaper::Predicate' => as 'CodeRef';
-subtype 'App::ProcReaper::RegexpRef' => as 'RegexpRef';
+subtype 'App::ProcessReaper::Predicate' => as 'CodeRef';
+subtype 'App::ProcessReaper::RegexpRef' => as 'RegexpRef';
 
 
 =head1 TYPE CONSTRAINTS AND COERCIONS
 
 =cut
 
-coerce 'App::ProcReaper::ArrayRefOfJobs'
+coerce 'App::ProcessReaper::ArrayRefOfJobs'
     => from 'ArrayRef'
         => via {
              [
                map {
-                 App::ProcReaper::Job->new($_)
+                 App::ProcessReaper::Job->new($_)
                } @{$_}
              ]
            };
 
-coerce 'App::ProcReaper::Predicate'
+coerce 'App::ProcessReaper::Predicate'
     => from 'Str'
         => via { eval $_ };
 
-coerce 'App::ProcReaper::RegexpRef'
+coerce 'App::ProcessReaper::RegexpRef'
     => from 'Str'
         => via { qr/$_/ };
 
@@ -67,9 +67,9 @@ coerce 'App::ProcReaper::RegexpRef'
 =cut
 
 use MooseX::Getopt::OptionTypeMap;
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcReaper::Predicate', '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcessReaper::Predicate', '=s' );
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
-MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcReaper::RegexpRef', '=s' );
+MooseX::Getopt::OptionTypeMap->add_option_type_to_map( 'App::ProcessReaper::RegexpRef', '=s' );
 
 
 =head1 ATTRIBUTES
@@ -101,7 +101,7 @@ has 'include_cmd' => (
     traits => [ 'Getopt' ],
     cmd_aliases => [qw/ c /],
     is => 'ro',
-    isa => 'App::ProcReaper::RegexpRef',
+    isa => 'App::ProcessReaper::RegexpRef',
     coerce => 1,
     default => undef,
 );
@@ -110,7 +110,7 @@ has 'exclude_cmd' => (
     documentation => 'Do not kill a process if its cmdline matches this regexp',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'App::ProcReaper::RegexpRef',
+    isa => 'App::ProcessReaper::RegexpRef',
     coerce => 1,
     required => 1,
     default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
@@ -121,7 +121,7 @@ has 'include_uid' => (
     traits => [ 'Getopt' ],
     cmd_aliases => [qw/ u /],
     is => 'ro',
-    isa => 'App::ProcReaper::RegexpRef',
+    isa => 'App::ProcessReaper::RegexpRef',
     coerce => 1,
     default => undef,
 );
@@ -130,7 +130,7 @@ has 'exclude_uid' => (
     documentation => 'Do not kill a process if its UID matches this regexp',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'App::ProcReaper::RegexpRef',
+    isa => 'App::ProcessReaper::RegexpRef',
     coerce => 1,
     required => 1,
     default => sub { qr/^\b$/ }, # never matches, as the empty string does not contain a word boundary
@@ -141,7 +141,7 @@ has 'include_predicate' => (
     traits => [ 'Getopt' ],
     cmd_aliases => [qw/ p /],
     is => 'ro',
-    isa => 'App::ProcReaper::Predicate',
+    isa => 'App::ProcessReaper::Predicate',
     coerce => 1,
     default => undef,
 );
@@ -150,7 +150,7 @@ has 'exclude_predicate' => (
     documentation => 'Do not kill a process if it satisfies this predicate; this sub is passed a Proc::ProcessTable::Process',
     traits => [ 'Getopt' ],
     is => 'ro',
-    isa => 'App::ProcReaper::Predicate',
+    isa => 'App::ProcessReaper::Predicate',
     coerce => 1,
     required => 1,
     default => sub { sub { 0 } },
@@ -184,7 +184,7 @@ method BUILD {
 
 =head2 newFromConfig
 
-Create, and return, a App::ProcReaper::Job object from the passed
+Create, and return, a App::ProcessReaper::Job object from the passed
 Config::Any file->config item.
 
 Check every init arg's NoConfigFile attribute.
@@ -199,7 +199,7 @@ sub newFromConfig ($class, $chrome, $cfg) {
         if ($class->can($_)) {
             my $attr = $class->meta->get_attribute($_);
             if (defined $attr
-                && $attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                && $attr->does('App::ProcessReaper::Meta::Attribute::Trait::NoConfigFile')) {
                 croak "The forbidden '$_' setting was found in '$cfg_file'.";
             }
         } else {
@@ -252,7 +252,7 @@ Do the real work.
 
 =cut
 method run {
-    $self->debug("In App::ProcReaper::Job::run for job '" . $self->name . "' (dry_run=" . $self->dry_run . ")");
+    $self->debug("In App::ProcessReaper::Job::run for job '" . $self->name . "' (dry_run=" . $self->dry_run . ")");
     $self->killProcesses();
 }
 
@@ -332,7 +332,7 @@ a true value.
 method killProcesses {
     my $t      = new Proc::ProcessTable;
 
-    $self->debug("In App::ProcReaper::Job::killProcesses");
+    $self->debug("In App::ProcessReaper::Job::killProcesses");
 
     map {
         my $pid = $_->pid;
@@ -356,4 +356,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::Job
+1; # End of App::ProcessReaper::Job

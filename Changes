@@ -1,4 +1,4 @@
-Revision history for App-ProcReaper
+Revision history for App-ProcessReaper
 
 0.3.4   20100630
         * Optimization: run cheap include/exclude tests before expensive

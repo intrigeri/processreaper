@@ -1,22 +1,22 @@
 =head1 NAME
 
-App::ProcReaper::HasLogger - role providing a logger attribute for App::ProcReaper
+App::ProcessReaper::HasLogger - role providing a logger attribute for App::ProcessReaper
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to App::ProcReaper for a full-blown real life
+Have a look to App::ProcessReaper for a full-blown real life
 usage example.
 
 =cut
 
 use MooseX::Declare;
 
-role App::ProcReaper::HasLogger with MooseX::Getopt::Dashes {
+role App::ProcessReaper::HasLogger with MooseX::Getopt::Dashes {
 
 requires 'verbose';
-use App::ProcReaper::Logger;
+use App::ProcessReaper::Logger;
 
 =head1 ATTRIBUTES
 
@@ -24,11 +24,11 @@ use App::ProcReaper::Logger;
 
 has 'logger' => (
     is       => 'rw',
-    isa      => 'App::ProcReaper::Logger',
+    isa      => 'App::ProcessReaper::Logger',
     traits => [ 'NoGetopt', 'NoConfigFile' ],
     required => 1,
     handles  => [ qw( syslog facility fatal error warn info debug ) ],
-    default  => sub { App::ProcReaper::Logger->new() },
+    default  => sub { App::ProcessReaper::Logger->new() },
 );
 
 
@@ -64,4 +64,4 @@ after verbose ($newval?) {
 }
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::HasLogger
+1; # End of App::ProcessReaper::HasLogger

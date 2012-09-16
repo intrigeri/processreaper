@@ -1,7 +1,7 @@
 =head1 NAME
 
-App::ProcReaper::Standalone - the standalone (non-daemon)
-App::ProcReaper program class.
+App::ProcessReaper::Standalone - the standalone (non-daemon)
+App::ProcessReaper program class.
 
 =cut
 
@@ -14,7 +14,7 @@ Have a look to bin/procreader for a full-blown real life usage example.
 use MooseX::Declare;
 use MooseX::StrictConstructor;
 
-class App::ProcReaper::Standalone extends App::ProcReaper::Job extends App::ProcReaper {
+class App::ProcessReaper::Standalone extends App::ProcessReaper::Job extends App::ProcessReaper {
 
     use Data::Dumper::Concise;
 
@@ -33,4 +33,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::Standalone
+1; # End of App::ProcessReaper::Standalone

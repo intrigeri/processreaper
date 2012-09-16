@@ -1,4 +1,4 @@
-Q: The minimum age selector seems to be ignored when I run procreaper
+Q: The minimum age selector seems to be ignored when I run processreaper
    inside a Linux VServer. How can I fix it?
 
 A: Disable the VIRT_UPTIME context flag for this VServer in

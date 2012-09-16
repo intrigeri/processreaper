@@ -9,14 +9,14 @@ use Module::Pluggable::Object;
 eval { require Win32; };
 
 # progs
-my @progs=File::Spec->catfile("bin", "procreaper");
+my @progs=File::Spec->catfile("bin", "processreaper");
 foreach my $file (@progs) {
         Test::More::ok(system("perl -c $file") eq 0, $file);
 }
 
 # libs
 my $finder = Module::Pluggable::Object->new(
-               search_path => [ 'App::ProcReaper' ],
+               search_path => [ 'App::ProcessReaper' ],
              );
 foreach my $class (grep !/\.ToDo/,
                    sort do { local @INC = ('lib'); $finder->plugins }) {

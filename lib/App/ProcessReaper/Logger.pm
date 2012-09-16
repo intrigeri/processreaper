@@ -1,23 +1,23 @@
 =head1 NAME
 
-App::ProcReaper::Logger - logging role for applications based on
-App::ProcReaper
+App::ProcessReaper::Logger - logging role for applications based on
+App::ProcessReaper
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to App::ProcReaper, App::ProcReaper::Standalone and
-App::ProcReaper::Daemon for full-blown real life usage examples.
+Have a look to App::ProcessReaper, App::ProcessReaper::Standalone and
+App::ProcessReaper::Daemon for full-blown real life usage examples.
 
 =cut
 
 use MooseX::Declare;
 use MooseX::StrictConstructor;
 
-class App::ProcReaper::Logger {
+class App::ProcessReaper::Logger {
 
-with 'App::ProcReaper::HasVerbose';
+with 'App::ProcessReaper::HasVerbose';
 
 use feature qw/say/;
 use Sys::Syslog qw(:standard :macros);
@@ -111,7 +111,7 @@ method logMessage (Int $level_num, Str $msg) {
     my $level_str = $self->intToLogLevel($level_num);
 
     if ( defined $level_str ) {
-        Sys::Syslog::openlog('procreaper', 'ndelay,pid', $self->facility);
+        Sys::Syslog::openlog('processreaper', 'ndelay,pid', $self->facility);
         Sys::Syslog::syslog($level_str, $msg);
         Sys::Syslog::closelog;
     }
@@ -170,4 +170,4 @@ Licensed under the GNU GPL version 3 or any later version.
 } # end of the class
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::Logger
+1; # End of App::ProcessReaper::Logger

@@ -1,7 +1,7 @@
 Format-Specification: http://svn.debian.org/wsvn/dep/web/deps/dep5.mdwn?op=file&rev=135
 Maintainer: Ben Voui <intrigeri@boum.org>
-Source: http://search.cpan.org/dist/App-ProcReaper/
-Name: App-ProcReaper
+Source: http://search.cpan.org/dist/App-ProcessReaper/
+Name: App-ProcessReaper
 
 Files: *
 Copyright: intrigeri <intrigeri@boum.org>

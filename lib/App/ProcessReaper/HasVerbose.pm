@@ -1,19 +1,19 @@
 =head1 NAME
 
-App::ProcReaper::HasVerbose - verbosity role for App::ProcReaper
+App::ProcessReaper::HasVerbose - verbosity role for App::ProcessReaper
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to App::ProcReaper for a full-blown real life
+Have a look to App::ProcessReaper for a full-blown real life
 usage example.
 
 =cut
 
 use MooseX::Declare;
 
-role App::ProcReaper::HasVerbose with MooseX::Getopt::Dashes {
+role App::ProcessReaper::HasVerbose with MooseX::Getopt::Dashes {
 
     use MooseX::Types::LogLevel  qw(LogLevel);
     use MooseX::Getopt::OptionTypeMap;
@@ -40,4 +40,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::HasVerbose
+1; # End of App::ProcessReaper::HasVerbose

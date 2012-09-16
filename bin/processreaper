@@ -2,15 +2,15 @@
 
 =head1 NAME
 
-procreaper - kill processes based on various criteria
+processreaper - kill processes based on various criteria
 
 =head1 SYNOPSIS
 
-B<procreaper> [options]
+B<processreaper> [options]
 
 =head1 DESCRIPTION
 
-procreaper kills processes based on various criteria, including:
+processreaper kills processes based on various criteria, including:
 
 * age
 
@@ -20,7 +20,7 @@ procreaper kills processes based on various criteria, including:
 
 * any custom predicate written in Perl.
 
-procreaper can either be used as a standalone command or as a daemon that acts on a regular basis.
+processreaper can either be used as a standalone command or as a daemon that acts on a regular basis.
 
 For greater ease of use:
 
@@ -34,19 +34,19 @@ For greater ease of use:
 
 =head2 Standalone mode
 
-After installing, you can find documentation for the procreaper
+After installing, you can find documentation for the processreaper
 standalone program by running it with the B<--usage> option:
 
-    procreaper --usage
+    processreaper --usage
 
 Example usage:
 
-    procreaper --dry-run \
+    processreaper --dry-run \
       --age '32 minutes and 12 seconds' \
       --include-cmd '^php$' \
       --exclude-uid '^1004' 
 
-    procreaper --dry-run \
+    processreaper --dry-run \
       --exclude-predicate 'sub { my $proc=shift; $proc->pid eq "1717"; }' \
       --include-uid '^111$'
       --age '2 hours 30 minutes'
@@ -56,28 +56,28 @@ Example usage:
 The daemon mode basic usage can be found by running the following
 command:
 
-    procreaper start --usage
+    processreaper start --usage
 
 A daemon configuration file and at least one job configuration file
 must be created before running the daemon. These files can be written
 using any format supported by Config::Any. One can run the following
 command to learn which formats are supported:
 
-    procreaper start -v debug
+    processreaper start -v debug
 
 The daemon configuration file must be saved to
-B</etc/procreaper/daemon.EXTENSION>, e.g. B</etc/procreaper/daemon.yml>.
+B</etc/processreaper/daemon.EXTENSION>, e.g. B</etc/processreaper/daemon.yml>.
 
 Jobs configuration files live in
-B</etc/procreaper/jobs.d/JOB.EXTENSION>, e.g.
-B</etc/procreaper/jobs.d/my_job.conf>.
+B</etc/processreaper/jobs.d/JOB.EXTENSION>, e.g.
+B</etc/processreaper/jobs.d/my_job.conf>.
 Job configuration files matching the following globs are ignored:
 
     .* *.disabled *.dpkg-old *.dpkg-dist *.dpkg-new *.dpkg-tmp
 
 The B<--configdir> option can be used to set respectively a custom
 directory that will be searched for a daemon configuration file,
-instead of the default configuration directory (B</etc/procreaper>).
+instead of the default configuration directory (B</etc/processreaper>).
 
 One can learn how to write such configuration files by having a look
 to the example configuration files in B<examples/> and/or by reading
@@ -143,9 +143,9 @@ B<exclude_uid>, B<include_predicate>, B<exclude_predicate>.
 
 =head1 FILES
 
-* B</etc/procreaper/daemon.*>: daemon configuration file
+* B</etc/processreaper/daemon.*>: daemon configuration file
 
-* B</etc/procreaper/jobs.d/>: daemon jobs configuration files
+* B</etc/processreaper/jobs.d/>: daemon jobs configuration files
 
 =head1 AUTHOR
 
@@ -161,12 +161,12 @@ use warnings;
 use FindBin;
 use lib "$FindBin::Bin/../lib";
 
-use App::ProcReaper::Daemon;
-use App::ProcReaper::Standalone;
+use App::ProcessReaper::Daemon;
+use App::ProcessReaper::Standalone;
 
 if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
     # daemon mode
-    my $daemon = App::ProcReaper::Daemon->new_with_options( command => $ARGV[0] );
+    my $daemon = App::ProcessReaper::Daemon->new_with_options( command => $ARGV[0] );
 
     my @commands = @{$daemon->extra_argv};
     if ( @commands == 1 ) {
@@ -192,7 +192,7 @@ if (defined $ARGV[0] && $ARGV[0] =~ /^(start|status|restart|stop)$/) {
 }
 else {
     # standalone mode
-    my $app = App::ProcReaper::Standalone->new_with_options();
+    my $app = App::ProcessReaper::Standalone->new_with_options();
 
     my @commands = @{$app->extra_argv};
     if (@commands > 0) {

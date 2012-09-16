@@ -1,9 +1,9 @@
 =head1 NAME
 
-App::ProcReaper - kill processes based on their age and other criteria
+App::ProcessReaper - kill processes based on their age and other criteria
 
-This is the base class extended e.g. by App::ProcReaper::Standalone
-and App::ProcReaper::Daemon to build real applications.
+This is the base class extended e.g. by App::ProcessReaper::Standalone
+and App::ProcessReaper::Daemon to build real applications.
 
 =head1 VERSION
 
@@ -12,24 +12,24 @@ and App::ProcReaper::Daemon to build real applications.
 use MooseX::Declare;
 use version; our $VERSION = qv('0.3.4');
 
-class App::ProcReaper {
+class App::ProcessReaper {
 
 use Data::Dumper::Concise;
 
 =head1 SYNOPSIS
 
-Have a look to bin/procreaper for a full-blown real life usage example.
+Have a look to bin/processreaper for a full-blown real life usage example.
 
-	use App::ProcReaper;
-	my $app = App::ProcReaper->new_with_options(age => '3600');
+	use App::ProcessReaper;
+	my $app = App::ProcessReaper->new_with_options(age => '3600');
 	$app->reap();
 
 =cut
 
 use MooseX::StrictConstructor;
-with 'App::ProcReaper::HasChrome';
-with 'App::ProcReaper::HasVerbose';
-with 'App::ProcReaper::HasDryRun';
+with 'App::ProcessReaper::HasChrome';
+with 'App::ProcessReaper::HasVerbose';
+with 'App::ProcessReaper::HasDryRun';
 with 'MooseX::Getopt::Dashes';
 
 
@@ -45,14 +45,14 @@ has 'usage' => (
     isa => 'Str',
     required => 1,
     default => "daemon mode:\n"
-             . "    procreaper start OPTIONS\n"
-             . "    procreaper status\n"
-             . "    procreaper restart OPTIONS\n"
-             . "    procreaper stop"
+             . "    processreaper start OPTIONS\n"
+             . "    processreaper status\n"
+             . "    processreaper restart OPTIONS\n"
+             . "    processreaper stop"
              . "standalone mode:\n"
-             . "    procreaper OPTIONS\n"
+             . "    processreaper OPTIONS\n"
              . "\n"
-             . "Run 'procreaper --usage' for detailed usage information.\n",
+             . "Run 'processreaper --usage' for detailed usage information.\n",
 );
 
 =head1 CONSTRUCTORS
@@ -95,7 +95,7 @@ Please report any bugs or feature requests to C<intrigeri at boum.org>.
 
 You can find documentation for this module with the perldoc command.
 
-    perldoc App::ProcReaper
+    perldoc App::ProcessReaper
 
 =head1 SEE ALSO
 
@@ -111,4 +111,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no MooseX::Declare;
-1; # End of App::ProcReaper
+1; # End of App::ProcessReaper

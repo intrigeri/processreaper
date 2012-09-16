@@ -1,22 +1,22 @@
 =head1 NAME
 
-App::ProcReaper::Daemon - daemon mode for App::ProcReaper
+App::ProcessReaper::Daemon - daemon mode for App::ProcessReaper
 
 =cut
 
 =head1 SYNOPSIS
 
-Have a look to bin/procreaper for a full-blown real life usage example.
+Have a look to bin/processreaper for a full-blown real life usage example.
 
 =cut
 
 use MooseX::Declare;
 use MooseX::StrictConstructor;
 
-class App::ProcReaper::Daemon {
+class App::ProcessReaper::Daemon {
 
 # force applying this before defining the rest of the class
-extends 'App::ProcReaper';
+extends 'App::ProcessReaper';
 with 'MooseX::Daemonize';
 with 'MooseX::Getopt::Dashes';
 
@@ -24,7 +24,7 @@ use MooseX::Types::DateTimeX qw(Duration);
 use MooseX::Getopt::OptionTypeMap;
 MooseX::Getopt::OptionTypeMap->add_option_type_to_map( Duration, '=s' );
 
-use App::ProcReaper::Job;
+use App::ProcessReaper::Job;
 use Carp;
 use Config::Any ();
 use Data::Dumper::Concise;
@@ -55,7 +55,7 @@ has configdir => (
     isa => Dir,
     coerce => 1,
     required => 1,
-    default => File::Spec->catdir( '/', 'etc', 'procreaper' ),
+    default => File::Spec->catdir( '/', 'etc', 'processreaper' ),
 );
 
 has 'every' => (
@@ -69,9 +69,9 @@ has 'every' => (
 );
 
 has 'jobs' => (
-    documentation => "The list of App::ProcReaper::Job's to run",
+    documentation => "The list of App::ProcessReaper::Job's to run",
     traits => [ 'Array', 'NoGetopt', 'NoConfigFile' ],
-    isa => 'App::ProcReaper::ArrayRefOfJobs',
+    isa => 'App::ProcessReaper::ArrayRefOfJobs',
     is => 'rw',
     coerce => 1,
     required => 1,
@@ -111,7 +111,7 @@ has '+pidfile' => (
 
 has '+progname' => (
     metaclass => 'NoGetopt',
-    default   => 'procreaper',
+    default   => 'processreaper',
     traits        => [qw/NoConfigFile/],
 );
 
@@ -227,7 +227,7 @@ Run all configured jobs.
 
 =cut
 method runJobs {
-    $self->debug("In App::ProcReaper::Daemon::runJobs");
+    $self->debug("In App::ProcessReaper::Daemon::runJobs");
 
     map { $_->run() } @{$self->jobs};
 }
@@ -242,20 +242,20 @@ method applyDaemonConfig {
     my %config = @_;
 
     map {
-        if (App::ProcReaper::Daemon->can($_)) {
+        if (App::ProcessReaper::Daemon->can($_)) {
             my $attr = $self->meta->get_attribute($_);
             if (defined $attr) {
                 if (! defined $attr->get_write_method) {
                     $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
                 }
-                if ($attr->does('App::ProcReaper::Meta::Attribute::Trait::NoConfigFile')) {
+                if ($attr->does('App::ProcessReaper::Meta::Attribute::Trait::NoConfigFile')) {
                     $self->fatal(8, "The '$_' setting is forbidden in the configuration file.");
                 }
             }
             # Delegated methods are not attributes, but can still be used as
             # write methods.
             # else {
-            #     $self->debug("FIXME: App::ProcReaper::Daemon->can($_), "
+            #     $self->debug("FIXME: App::ProcessReaper::Daemon->can($_), "
             #                      . "but $_ is not known as an attribute.");
             # }
             $self->$_($config{$_})
@@ -322,7 +322,7 @@ method applyJobsConfig {
 =head2 findAndReadJobsConfig
 
 Find and load jobs configuration from $self->configdir/jobs.d/.
-Returns a list of App::ProcReaper::Job objects.
+Returns a list of App::ProcessReaper::Job objects.
 
 =cut
 method findAndReadJobsConfig {
@@ -350,7 +350,7 @@ method findAndReadJobsConfig {
 
     # create and return jobs objects
     return map {
-        my $job = eval { App::ProcReaper::Job->newFromConfig($self->chrome, $_); };
+        my $job = eval { App::ProcessReaper::Job->newFromConfig($self->chrome, $_); };
         if ($EVAL_ERROR) {
             $self->fatal(8, "Could not create job object:\n$EVAL_ERROR");
         }
@@ -370,4 +370,4 @@ Licensed under the GNU GPL version 3 or any later version.
 =cut
 
 no MooseX::Declare;
-1; # End of App::ProcReaper::Daemon
+1; # End of App::ProcessReaper::Daemon
