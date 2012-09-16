@@ -1,9 +1,5 @@
 -*- mode: markdown; -*-
 
-# documentation
-
-# Debian package
-
 # refactor
 
 - try using MooseX::Singleton for ::Logger => avoid ugly duplicating
@@ -12,4 +8,3 @@
 # misc
 
 - git grep FIXME
-- daemon mode: warn if no job is configured
