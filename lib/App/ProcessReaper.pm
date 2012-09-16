@@ -10,7 +10,7 @@ and App::ProcessReaper::Daemon to build real applications.
 =cut
 
 use MooseX::Declare;
-use version; our $VERSION = qv('0.3.4');
+use version; our $VERSION = qv('0.3.5');
 
 class App::ProcessReaper {
 

@@ -1,5 +1,16 @@
 Revision history for App-ProcessReaper
 
+0.3.5   20120916
+        * Rename the project to processreaper.
+        * Job: move NoConfigFile checking to newFromConfig.
+        * Move verbosity and logging management to a dedicated chrome class.
+        * Use Data::Dumper::Concise instead of Data::Dumper.
+        * Migrate most classes and roles to MooseX::Declare.
+        * Use subroutine signatures.
+        * Explicitly set the Debian source format.
+        * Bump standards version to 3.9.1 (no change required).
+        * Use the same maintainer name as for my other Debian packages.
+
 0.3.4   20100630
         * Optimization: run cheap include/exclude tests before expensive
           ones.

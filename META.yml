@@ -39,4 +39,4 @@ requires:
 resources:
   license: http://www.gnu.org/licenses/gpl.html
   repository: git://gaffer.ptitcanardnoir.org/App-ProcessReaper.git
-version: 0.3.4
+version: 0.3.5
