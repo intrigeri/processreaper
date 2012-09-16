@@ -14,7 +14,7 @@ Build-Depends-Indep: libconfig-any-perl (>= 0.10),
  libtest-perl-critic-perl (>= 1.01),
  libyaml-libyaml-perl | libyaml-syck-perl (>= 0.70) | libyaml-perl,
  perl (>= 5.10.1)
-Maintainer: Ben Voui <intrigeri@boum.org>
+Maintainer: intrigeri <intrigeri@boum.org>
 Standards-Version: 3.9.1
 Vcs-Git: git://gaffer.ptitcanardnoir.org/App-ProcessReaper.git
 
